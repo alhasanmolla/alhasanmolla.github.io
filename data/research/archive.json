@@ -1,33 +1,24 @@
 [
     {
-        "id":  "rej-iclr-2025",
-        "title":  "Adaptive KV-Cache Eviction via Submodular Information Gain",
-        "authors":  [
-                        "Al Hasan Molla"
-                    ],
-        "selfName":  "Al Hasan Molla",
-        "venue":  "ICLR 2025 (Target)",
-        "year":  2025,
-        "citations":  3,
-        "tldr":  "Greedy submodular selection for long-context KV-cache compression.",
-        "reviewerTakeaway":  "Reviewers appreciated the theoretical bound but requested stronger baselines against FlashAttention-3 + H2O on 128k contexts.",
-        "nextIteration":  "https://arxiv.org/abs/2506.00011",
-        "tags":  [
-                     "LLM Systems",
-                     "Optimization"
-                 ],
-        "reproducibility":  [
-                                "Code"
-                            ],
-        "links":  {
-                      "pdf":  "https://openreview.net/",
-                      "code":  "https://github.com/alhasanmolla/submodular-kv",
-                      "slides":  "",
-                      "poster":  ""
-                  },
-        "bibtex":  "@misc{molla2025kv,\n  title={Adaptive KV-Cache Eviction via Submodular Information Gain},\n  author={Molla, Al Hasan},\n  year={2025}\n}",
-        "venueHistory":  [
-                             "Submitted to ICLR 2025 (Withdrawn for 128k ablations)"
-                         ]
+        "id": "",
+        "title": "",
+        "authors": [],
+        "selfName": "",
+        "venue": "",
+        "year": null,
+        "citations": null,
+        "tldr": "",
+        "reviewerTakeaway": "",
+        "nextIteration": "",
+        "tags": [],
+        "reproducibility": [],
+        "links": {
+            "pdf": "",
+            "code": "",
+            "slides": "",
+            "poster": ""
+        },
+        "bibtex": "",
+        "venueHistory": []
     }
 ]
