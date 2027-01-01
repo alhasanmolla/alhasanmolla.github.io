@@ -264,41 +264,35 @@
         ]
       }
     ],
-    "Comming Soon": {
-      "id": "proj-coming-soon",
-      "title": "Comming Soon",
-      "subtitle": "Comming Soon",
-      "tags": [
-        "Comming Soon",
-        "Comming Soon",
-        "Comming Soon"
-      ],
-      "year": "2026",
-      "impact": "Comming Soon",
-      "problem": "Comming Soon",
-      "architecture": "Comming Soon",
-      "tradeoffs": "Comming Soon",
-      "result": "Comming Soon",
-      "metrics": [
-        {
-          "label": "Comming Soon",
-          "value": "Comming Soon"
+    "coming_soon": [
+      {
+        "id": "cs-2027-01",
+        "title": "Sharpness-Aware Spectral Preconditioning for Non-Convex Optimization",
+        "authors": [
+          "Al Hasan Molla"
+        ],
+        "selfName": "Al Hasan Molla",
+        "venue": "In Progress / Draft (Target: ICML / NeurIPS)",
+        "year": 2027,
+        "citations": 0,
+        "tldr": "Investigating curvature-aware spectral clipping bounds and generalization guarantees for deep neural network optimizers.",
+        "tags": [
+          "Optimization Theory & Optimizers",
+          "Deep Learning Algorithms"
+        ],
+        "reproducibility": [
+          "Code"
+        ],
+        "links": {
+          "pdf": "",
+          "code": "",
+          "slides": "",
+          "poster": ""
         },
-        {
-          "label": "Comming Soon",
-          "value": "Comming Soon"
-        },
-        {
-          "label": "Comming Soon",
-          "value": "Comming Soon"
-        }
-      ],
-      "links": {
-        "repo": "",
-        "demo": ""
+        "bibtex": "",
+        "venueHistory": []
       }
-    },
-    "coming_soon": [],
+    ],
     "open_source": [
       {
         "id": "oss-jax-opt",
