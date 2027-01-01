@@ -177,14 +177,33 @@
 
   <div class="container">
     <div class="tabs">
-      <button type="button" class="tab active" data-panel="links">CV &amp; Profile Links</button>
+      <button type="button" class="tab active" data-panel="profile">Profile &amp; Metrics</button>
+      <button type="button" class="tab" data-panel="links">CV &amp; Profile Links</button>
       <button type="button" class="tab" data-panel="research">Research Papers</button>
       <button type="button" class="tab" data-panel="projects">Projects</button>
       <button type="button" class="tab" data-panel="skills">Skills &amp; Interests</button>
     </div>
 
+    <!-- PROFILE & METRICS -->
+    <div class="panel active" id="panel-profile">
+      <h2 style="margin-top:0;font-size:1.1rem;">Hero, Bio &amp; Meta-Information</h2>
+      <div class="grid-2" style="margin-bottom:1rem;">
+        <div><label>Name</label><input type="text" id="prof-name" oninput="DATA.profile.name=this.value" /></div>
+        <div><label>Role / Title</label><input type="text" id="prof-title" oninput="DATA.profile.title=this.value" /></div>
+        <div><label>Avatar Path</label><input type="text" id="prof-avatar" oninput="DATA.profile.avatar=this.value" /></div>
+        <div><label>Location</label><input type="text" id="prof-location" oninput="DATA.profile.location=this.value" /></div>
+      </div>
+      <div style="margin-bottom:0.85rem;"><label>Hero Tagline / Thesis</label><textarea id="prof-thesis" oninput="DATA.profile.thesis=this.value"></textarea></div>
+      <div style="margin-bottom:1.25rem;"><label>Biography</label><textarea id="prof-bio" oninput="DATA.profile.biography=this.value"></textarea></div>
+      <div class="row" style="margin-bottom:0.75rem;">
+        <h3 style="margin:0;font-size:1rem;">Core Metrics</h3>
+        <button type="button" class="btn btn-primary" onclick="DATA.profile.metrics=DATA.profile.metrics||[];DATA.profile.metrics.push({label:'New Metric',value:'0',detail:''});renderProfileEditor();">+ Add Metric</button>
+      </div>
+      <div id="metrics-editor"></div>
+    </div>
+
     <!-- LINKS -->
-    <div class="panel active" id="panel-links">
+    <div class="panel" id="panel-links">
       <h2 style="margin-top:0;font-size:1.1rem;">CVs &amp; Social / Research Profiles</h2>
       <p style="font-size:0.85rem;color:var(--muted);">Leave any URL blank to auto-hide it on the live site.</p>
       <div class="grid-2" id="links-form"></div>
@@ -430,7 +449,31 @@
       setStatus("Downloaded portfolio.json");
     });
 
+    function renderProfileEditor() {
+      const p = DATA.profile || {};
+      document.getElementById("prof-name").value = p.name || "";
+      document.getElementById("prof-title").value = p.title || "";
+      document.getElementById("prof-avatar").value = p.avatar || "";
+      document.getElementById("prof-location").value = p.location || "";
+      document.getElementById("prof-thesis").value = p.thesis || "";
+      document.getElementById("prof-bio").value = p.biography || "";
+      document.getElementById("metrics-editor").innerHTML = (p.metrics || []).map((m, idx) => `
+        <div class="item-card">
+          <div class="row" style="margin-bottom:0.5rem;">
+            <strong>${m.label || "Metric"}</strong>
+            <button type="button" class="btn btn-danger" onclick="DATA.profile.metrics.splice(${idx},1);renderProfileEditor();">Delete</button>
+          </div>
+          <div class="grid-2">
+            <div><label>Label</label><input value="${escapeAttr(m.label)}" oninput="DATA.profile.metrics[${idx}].label=this.value" /></div>
+            <div><label>Value</label><input value="${escapeAttr(m.value)}" oninput="DATA.profile.metrics[${idx}].value=this.value" /></div>
+            <div><label>Detail</label><input value="${escapeAttr(m.detail)}" oninput="DATA.profile.metrics[${idx}].detail=this.value" /></div>
+          </div>
+        </div>
+      `).join("");
+    }
+
     function renderAll() {
+      renderProfileEditor();
       renderLinks();
       renderResearchEditor();
       renderProjectsEditor();
