@@ -189,15 +189,22 @@
       <h2 style="margin-top:0;font-size:1.1rem;">Hero, Bio &amp; Meta-Information</h2>
       <div class="grid-2" style="margin-bottom:1rem;">
         <div><label>Name</label><input type="text" id="prof-name" oninput="DATA.profile.name=this.value" /></div>
-        <div><label>Role / Title</label><input type="text" id="prof-title" oninput="DATA.profile.title=this.value" /></div>
-        <div><label>Avatar Path</label><input type="text" id="prof-avatar" oninput="DATA.profile.avatar=this.value" /></div>
-        <div><label>Location</label><input type="text" id="prof-location" oninput="DATA.profile.location=this.value" /></div>
+        <div><label>Role / Title</label><input type="text" id="prof-title" oninput="DATA.profile.title=this.value" />
+        </div>
+        <div><label>Avatar Path</label><input type="text" id="prof-avatar" oninput="DATA.profile.avatar=this.value" />
+        </div>
+        <div><label>Location</label><input type="text" id="prof-location" oninput="DATA.profile.location=this.value" />
+        </div>
       </div>
-      <div style="margin-bottom:0.85rem;"><label>Hero Tagline / Thesis</label><textarea id="prof-thesis" oninput="DATA.profile.thesis=this.value"></textarea></div>
-      <div style="margin-bottom:1.25rem;"><label>Biography</label><textarea id="prof-bio" oninput="DATA.profile.biography=this.value"></textarea></div>
+      <div style="margin-bottom:0.85rem;"><label>Hero Tagline / Thesis</label><textarea id="prof-thesis"
+          oninput="DATA.profile.thesis=this.value"></textarea></div>
+      <div style="margin-bottom:1.25rem;"><label>Biography</label><textarea id="prof-bio"
+          oninput="DATA.profile.biography=this.value"></textarea></div>
       <div class="row" style="margin-bottom:0.75rem;">
         <h3 style="margin:0;font-size:1rem;">Core Metrics</h3>
-        <button type="button" class="btn btn-primary" onclick="DATA.profile.metrics=DATA.profile.metrics||[];DATA.profile.metrics.push({label:'New Metric',value:'0',detail:''});renderProfileEditor();">+ Add Metric</button>
+        <button type="button" class="btn btn-primary"
+          onclick="DATA.profile.metrics=DATA.profile.metrics||[];DATA.profile.metrics.push({label:'New Metric',value:'0',detail:''});renderProfileEditor();">+
+          Add Metric</button>
       </div>
       <div id="metrics-editor"></div>
     </div>
