@@ -1,24 +1,15 @@
 [
     {
-        "id": "",
-        "title": "",
-        "authors": [],
-        "selfName": "",
-        "venue": "",
-        "year": null,
-        "citations": null,
-        "tldr": "",
-        "reviewerTakeaway": "",
-        "nextIteration": "",
-        "tags": [],
-        "reproducibility": [],
-        "links": {
-            "pdf": "",
-            "code": "",
-            "slides": "",
-            "poster": ""
-        },
-        "bibtex": "",
-        "venueHistory": []
+        "id":  "",
+        "title":  "",
+        "authors":  null,
+        "selfName":  "",
+        "venue":  "",
+        "year":  null,
+        "tldr":  "",
+        "tags":  null,
+        "links":  {
+                      "pdf":  ""
+                  }
     }
 ]

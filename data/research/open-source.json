@@ -1,68 +1,48 @@
 {
-    "contributed": [],
-    "research": [
-        {
-            "id": "oss-alrust",
-            "title": "Rust kernels for PyTorch. You write Python; you never touch Rust.",
-            "authors": [
-                "Al Hasan Molla"
-            ],
-            "selfName": "Al Hasan Molla",
-            "venue": "Open Source",
-            "subCategory": "Research Open Source",
-            "year": 2026,
-            "citations": 0,
-            "installSnippet": "pip install alrust",
-            "starsNote": "",
-            "tldr": "Multi-algorithm Rust backend for PyTorch featuring scoped routing, gradcheck parity, and transparent native fallbacks.",
-            "tags": [
-                "machine learning",
-                "deep learning",
-                "kernel",
-                "Rust"
-            ],
-            "reproducibility": [
-                "Code"
-            ],
-            "links": {
-                "pdf": "https://github.com/alhasanmolla/alrust/blob/main/paper/main.pdf",
-                "code": "https://github.com/alhasanmolla/alrust",
-                "slides": "",
-                "poster": ""
-            },
-            "bibtex": "",
-            "venueHistory": []
-        },
-        {
-            "id": "oss-quantrix",
-            "title": "Quantrix: High-Performance Quantum-Inspired Parallel Matrix & Tensor Library.",
-            "authors": [
-                "Al Hasan Molla"
-            ],
-            "selfName": "Al Hasan Molla",
-            "venue": "Open Source",
-            "subCategory": "Research Open Source",
-            "year": 2026,
-            "citations": 0,
-            "installSnippet": "git clone https://github.com/quantrix/quantrix.git\n cd quantrix\n pip install -e .",
-            "starsNote": "",
-            "tldr": "A high-performance, quantum-inspired Python library for parallel matrix and tensor operations, with NumPy, Numba, PyTorch, and native C backends.",
-            "tags": [
-                "machine learning",
-                "deep learning",
-                "quantum"
-            ],
-            "reproducibility": [
-                "Code"
-            ],
-            "links": {
-                "pdf": "",
-                "code": "https://github.com/alhasanmolla/Quantrix",
-                "slides": "",
-                "poster": ""
-            },
-            "bibtex": "",
-            "venueHistory": []
-        }
-    ]
+    "contributed":  [
+
+                    ],
+    "research":  [
+                     {
+                         "id":  "oss-alrust",
+                         "title":  "Rust kernels for PyTorch. You write Python; you never touch Rust.",
+                         "authors":  [
+                                         "Al Hasan Molla"
+                                     ],
+                         "selfName":  "Al Hasan Molla",
+                         "venue":  "Open Source",
+                         "year":  2026,
+                         "tldr":  "Multi-algorithm Rust backend for PyTorch featuring scoped routing, gradcheck parity, and transparent native fallbacks.",
+                         "tags":  [
+                                      "machine learning",
+                                      "deep learning",
+                                      "kernel",
+                                      "Rust"
+                                  ],
+                         "links":  {
+                                       "code":  "https://github.com/alhasanmolla/alrust",
+                                       "pdf":  "https://github.com/alhasanmolla/alrust/blob/main/paper/main.pdf"
+                                   }
+                     },
+                     {
+                         "id":  "oss-quantrix",
+                         "title":  "Quantrix: High-Performance Quantum-Inspired Parallel Matrix \u0026 Tensor Library.",
+                         "authors":  [
+                                         "Al Hasan Molla"
+                                     ],
+                         "selfName":  "Al Hasan Molla",
+                         "venue":  "Open Source",
+                         "year":  2026,
+                         "tldr":  "A high-performance, quantum-inspired Python library for parallel matrix and tensor operations, with NumPy, Numba, PyTorch, and native C backends.",
+                         "tags":  [
+                                      "machine learning",
+                                      "deep learning",
+                                      "quantum"
+                                  ],
+                         "links":  {
+                                       "code":  "https://github.com/alhasanmolla/Quantrix",
+                                       "pdf":  ""
+                                   }
+                     }
+                 ]
 }

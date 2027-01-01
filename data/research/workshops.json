@@ -9,25 +9,14 @@
         "selfName":  "Al Hasan Molla",
         "venue":  "ICLR Workshop on Verifiable AI",
         "year":  2026,
-        "citations":  11,
         "tldr":  "Formulates process reward model calibration as a constrained dual optimization problem to prevent reward hacking on math benchmarks.",
         "tags":  [
                      "LLM Systems",
                      "Optimization"
                  ],
-        "reproducibility":  [
-                                "Code",
-                                "Config"
-                            ],
         "links":  {
-                      "pdf":  "https://arxiv.org/abs/2603.00412",
                       "code":  "https://github.com/alhasanmolla/dual-prm",
-                      "slides":  "",
-                      "poster":  ""
-                  },
-        "bibtex":  "@inproceedings{molla2026verifiable,\n  title={Verifiable Step-Level Reward Models via Constrained Dual Ascent},\n  author={Molla, Al Hasan and Nguyen, D.},\n  booktitle={ICLR Workshop on Verifiable AI},\n  year={2026}\n}",
-        "venueHistory":  [
-
-                         ]
+                      "pdf":  "https://arxiv.org/abs/2603.00412"
+                  }
     }
 ]
