@@ -812,7 +812,6 @@
     <section id="about" aria-labelledby="about-heading">
       <div class="hero">
         <div>
-          <div class="status-badge"><span class="status-dot"></span><span id="hero-status"></span></div>
           <h1 id="about-heading">Al Hasan Molla</h1>
           <p class="hero-role" id="hero-role"></p>
           <p class="hero-thesis" id="hero-thesis"></p>
@@ -1104,7 +1103,6 @@
       const p = DATA.profile;
       document.getElementById("nav-brand").textContent = p.name;
       document.getElementById("about-heading").textContent = p.name;
-      document.getElementById("hero-status").textContent = p.statusBadge || "";
       document.getElementById("hero-role").textContent = p.title || "";
       document.getElementById("hero-thesis").textContent = p.thesis || "";
       document.getElementById("bio-text").textContent = p.biography || "";
