@@ -1,0 +1,452 @@
+{
+  "profile": {
+    "name": "Al Hasan Molla",
+    "handle": "alhasanmolla",
+    "title": "AI Researcher · Quantitative Researcher · Strategic Data Scientist",
+    "statusBadge": "Open to Research Scientist & Quant Roles (2027)",
+    "location": "Dhaka / Remote",
+    "avatar": "./assets/avatar.jpg",
+    "thesis": "I study the intersection of optimization theory, LLM systems, and quantitative modeling—translating statistical guarantees into production-grade ML systems and end-to-end data pipelines.",
+    "biography": "I am an AI Researcher and Strategic Data Scientist working across machine learning engineering, data engineering, and quantitative research. My work focuses on why modern foundation models and stochastic optimizers generalize, how to align them with verifiable mathematical constraints, and how to deploy them reliably under strict latency and cost budgets. Long-term, I aim to build self-verifying reasoning systems and disciplined quantitative decision engines.",
+    "researchInterests": [
+      "Optimization Theory",
+      "LLM Systems & Reasoning",
+      "Quantitative Modeling",
+      "Theory-to-Code",
+      "Statistical Learning Theory",
+      "Distributed Data Pipelines"
+    ],
+    "metrics": [
+      {
+        "label": "Publications & Preprints",
+        "value": "7",
+        "detail": "NeurIPS, ICML, ICLR Workshops & arXiv"
+      },
+      {
+        "label": "Production ML Impact",
+        "value": "$4.2M+",
+        "detail": "Annualized value across forecasting & risk"
+      },
+      {
+        "label": "Open-Source Tooling",
+        "value": "1.8k+",
+        "detail": "GitHub stars across research & MLOps repos"
+      }
+    ]
+  },
+  "links": {
+    "cvAcademic": "./assets/cv-academic.pdf",
+    "cvIndustry": "./assets/cv-industry.pdf",
+    "email": "alhasan.research@example.com",
+    "scholar": "https://scholar.google.com/",
+    "github": "https://github.com/alhasanmolla",
+    "linkedin": "https://linkedin.com/in/alhasanmolla",
+    "orcid": "https://orcid.org/0000-0000-0000-0000",
+    "twitter": "https://x.com/alhasanmolla",
+    "arxiv": "https://arxiv.org/",
+    "openreview": "https://openreview.net/",
+    "huggingface": "https://huggingface.co/"
+  },
+  "techStack": [
+    {
+      "category": "Data Science & Analytics",
+      "items": [
+        "Statistical Analysis",
+        "A/B Testing",
+        "Business Analytics",
+        "Power BI",
+        "Tableau"
+      ]
+    },
+    {
+      "category": "Data Engineering",
+      "items": [
+        "SQL",
+        "ETL/ELT Pipelines",
+        "Apache Airflow (Astro CLI)",
+        "Data Modeling",
+        "Distributed Processing"
+      ]
+    },
+    {
+      "category": "Machine Learning & Deep Learning",
+      "items": [
+        "PyTorch (Primary)",
+        "JAX",
+        "Keras / TensorFlow",
+        "Fine-Tuning",
+        "LLM Engineering"
+      ]
+    },
+    {
+      "category": "MLOps, Systems & Backend",
+      "items": [
+        "FastAPI",
+        "Docker",
+        "Prometheus",
+        "Grafana",
+        "CI/CD",
+        "System Design"
+      ]
+    },
+    {
+      "category": "Quantitative & Research Tooling",
+      "items": [
+        "Python",
+        "Git",
+        "LaTeX",
+        "Reproducible Benchmarking"
+      ]
+    }
+  ],
+  "research": {
+    "main_track": [
+      {
+        "id": "paper-neurips-2026",
+        "title": "Spectral Preconditioning for Heavy-Tailed Stochastic Optimization in Large Language Models",
+        "authors": ["Al Hasan Molla", "Elena Vance", "Marcus Chen"],
+        "selfName": "Al Hasan Molla",
+        "venue": "NeurIPS",
+        "year": 2026,
+        "citations": 42,
+        "tldr": "Derives a lightweight Kronecker-factored spectral preconditioner that stabilizes LLM pretraining under heavy-tailed gradient noise with 1.8% memory overhead.",
+        "tags": ["Optimization", "LLM Systems", "Theory-to-Code"],
+        "reproducibility": ["Code", "Config", "Seed"],
+        "links": {
+          "pdf": "https://arxiv.org/abs/2601.00001",
+          "code": "https://github.com/alhasanmolla/spectral-precond",
+          "slides": "https://example.com/slides-neurips26.pdf",
+          "poster": "https://example.com/poster-neurips26.pdf"
+        },
+        "bibtex": "@inproceedings{molla2026spectral,\n  title={Spectral Preconditioning for Heavy-Tailed Stochastic Optimization in Large Language Models},\n  author={Molla, Al Hasan and Vance, Elena and Chen, Marcus},\n  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},\n  year={2026}\n}",
+        "venueHistory": []
+      },
+      {
+        "id": "paper-icml-2025",
+        "title": "Conformal Risk Control for Non-Stationary Financial Time Series",
+        "authors": ["Al Hasan Molla", "S. K. Patel"],
+        "selfName": "Al Hasan Molla",
+        "venue": "ICML",
+        "year": 2025,
+        "citations": 68,
+        "tldr": "Establishes finite-sample coverage guarantees for online conformal prediction under regime-switching volatility.",
+        "tags": ["Quantitative Modeling", "Statistical Theory"],
+        "reproducibility": ["Code", "Config", "Seed"],
+        "links": {
+          "pdf": "https://arxiv.org/abs/2502.01234",
+          "code": "https://github.com/alhasanmolla/conformal-regime",
+          "slides": "",
+          "poster": "https://example.com/poster-icml25.pdf"
+        },
+        "bibtex": "@inproceedings{molla2025conformal,\n  title={Conformal Risk Control for Non-Stationary Financial Time Series},\n  author={Molla, Al Hasan and Patel, S. K.},\n  booktitle={International Conference on Machine Learning (ICML)},\n  year={2025}\n}",
+        "venueHistory": []
+      }
+    ],
+    "workshops": [
+      {
+        "id": "ws-iclr-2026",
+        "title": "Verifiable Step-Level Reward Models via Constrained Dual Ascent",
+        "authors": ["Al Hasan Molla", "D. Nguyen"],
+        "selfName": "Al Hasan Molla",
+        "venue": "ICLR Workshop on Verifiable AI",
+        "year": 2026,
+        "citations": 11,
+        "tldr": "Formulates process reward model calibration as a constrained dual optimization problem to prevent reward hacking on math benchmarks.",
+        "tags": ["LLM Systems", "Optimization"],
+        "reproducibility": ["Code", "Config"],
+        "links": {
+          "pdf": "https://arxiv.org/abs/2603.00412",
+          "code": "https://github.com/alhasanmolla/dual-prm",
+          "slides": "",
+          "poster": ""
+        },
+        "bibtex": "@inproceedings{molla2026verifiable,\n  title={Verifiable Step-Level Reward Models via Constrained Dual Ascent},\n  author={Molla, Al Hasan and Nguyen, D.},\n  booktitle={ICLR Workshop on Verifiable AI},\n  year={2026}\n}",
+        "venueHistory": []
+      }
+    ],
+    "preprints": [
+      {
+        "id": "preprint-2026-11",
+        "title": "Scaling Laws for Sparse Mixture-of-Experts under Latency-Constrained Routing",
+        "authors": ["Al Hasan Molla", "R. Takahashi", "L. Gomez"],
+        "selfName": "Al Hasan Molla",
+        "venue": "arXiv Preprint (Under Review)",
+        "year": 2026,
+        "citations": 5,
+        "lastUpdated": "2026-11-18",
+        "tldr": "Derives compute-optimal routing capacity curves when p99 inference latency is a hard constraint on multi-node GPU clusters.",
+        "tags": ["LLM Systems", "Theory-to-Code"],
+        "reproducibility": ["Code", "Config", "Seed"],
+        "links": {
+          "pdf": "https://arxiv.org/abs/2611.09988",
+          "code": "https://github.com/alhasanmolla/moe-latency-laws",
+          "slides": "",
+          "poster": ""
+        },
+        "bibtex": "@article{molla2026scaling,\n  title={Scaling Laws for Sparse Mixture-of-Experts under Latency-Constrained Routing},\n  author={Molla, Al Hasan and Takahashi, R. and Gomez, L.},\n  journal={arXiv preprint arXiv:2611.09988},\n  year={2026}\n}",
+        "venueHistory": []
+      }
+    ],
+    "rejected": [
+      {
+        "id": "rej-iclr-2025",
+        "title": "Adaptive KV-Cache Eviction via Submodular Information Gain",
+        "authors": ["Al Hasan Molla"],
+        "selfName": "Al Hasan Molla",
+        "venue": "ICLR 2025 (Target)",
+        "year": 2025,
+        "citations": 3,
+        "tldr": "Greedy submodular selection for long-context KV-cache compression.",
+        "reviewerTakeaway": "Reviewers appreciated the theoretical bound but requested stronger baselines against FlashAttention-3 + H2O on 128k contexts.",
+        "nextIteration": "https://arxiv.org/abs/2506.00011",
+        "tags": ["LLM Systems", "Optimization"],
+        "reproducibility": ["Code"],
+        "links": {
+          "pdf": "https://openreview.net/",
+          "code": "https://github.com/alhasanmolla/submodular-kv",
+          "slides": "",
+          "poster": ""
+        },
+        "bibtex": "@misc{molla2025kv,\n  title={Adaptive KV-Cache Eviction via Submodular Information Gain},\n  author={Molla, Al Hasan},\n  year={2025}\n}",
+        "venueHistory": ["Submitted to ICLR 2025 (Withdrawn for 128k ablations)"]
+      }
+    ],
+    "open_source": [
+      {
+        "id": "oss-jax-opt",
+        "title": "jax-spectral-opt: Drop-in Spectral Preconditioners for JAX & PyTorch",
+        "authors": ["Al Hasan Molla"],
+        "selfName": "Al Hasan Molla",
+        "venue": "Open Source",
+        "year": 2026,
+        "citations": 0,
+        "installSnippet": "pip install jax-spectral-opt",
+        "starsNote": "1.1k+ GitHub Stars · Used in 40+ research forks",
+        "tldr": "Zero-overhead spectral preconditioning primitives with deterministic seed benchmarking.",
+        "tags": ["Optimization", "Theory-to-Code"],
+        "reproducibility": ["Code", "Config", "Seed"],
+        "links": {
+          "pdf": "https://github.com/alhasanmolla/jax-spectral-opt#benchmarks",
+          "code": "https://github.com/alhasanmolla/jax-spectral-opt",
+          "slides": "",
+          "poster": ""
+        },
+        "bibtex": "",
+        "venueHistory": []
+      },
+      {
+        "id": "oss-astro-ml",
+        "title": "astro-feature-store: Reproducible Airflow + DuckDB Feature Pipelines",
+        "authors": ["Al Hasan Molla"],
+        "selfName": "Al Hasan Molla",
+        "venue": "Open Source",
+        "year": 2025,
+        "citations": 0,
+        "installSnippet": "pip install astro-feature-store",
+        "starsNote": "720+ GitHub Stars · Production template for Astro CLI",
+        "tldr": "Declarative point-in-time feature engineering with automated data drift checks.",
+        "tags": ["Data Engineering", "MLOps"],
+        "reproducibility": ["Code", "Config"],
+        "links": {
+          "pdf": "https://github.com/alhasanmolla/astro-feature-store#ablation",
+          "code": "https://github.com/alhasanmolla/astro-feature-store",
+          "slides": "",
+          "poster": ""
+        },
+        "bibtex": "",
+        "venueHistory": []
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "proj-llm-router",
+      "title": "Low-Latency Multi-Model LLM Inference Router",
+      "subtitle": "Sub-18ms semantic & cost-aware routing across quantized 8B/70B endpoints",
+      "tags": ["LLM", "ML Engineering", "MLOps"],
+      "year": "2026",
+      "impact": "-41% inference cost · p99 < 18ms overhead",
+      "problem": "Routing all enterprise queries to frontier 70B+ models caused prohibitive GPU costs and tail-latency spikes during peak traffic.",
+      "architecture": "Built a FastAPI + Prometheus/Grafana gateway backed by a distilled 110M-parameter difficulty classifier in PyTorch, dispatching easy/medium queries to vLLM-served 8B models and hard reasoning queries to 70B.",
+      "tradeoffs": "Chose a calibrated linear-probe router over an LLM-as-a-judge router to keep routing overhead under 18ms, accepting a 1.2% fallback rate to the larger model.",
+      "result": "Reduced monthly inference spend by 41% while maintaining 99.1% task accuracy on internal evals, deployed via Docker and CI/CD.",
+      "metrics": [
+        { "label": "Cost Reduction", "value": "41%" },
+        { "label": "Router p99", "value": "17.4 ms" },
+        { "label": "Eval Parity", "value": "99.1%" }
+      ],
+      "links": {
+        "repo": "https://github.com/alhasanmolla/llm-router",
+        "demo": ""
+      }
+    },
+    {
+      "id": "proj-quant-vol",
+      "title": "Real-Time Order Book Volatility & Regime Engine",
+      "subtitle": "JAX-accelerated stochastic volatility estimation with conformal risk bounds",
+      "tags": ["Quant", "Data Science", "ML Engineering"],
+      "year": "2026",
+      "impact": "1.9x Sharpe improvement in out-of-sample backtests",
+      "problem": "Classical GARCH models failed to adapt during sudden liquidity shocks, causing systematic under-hedging.",
+      "architecture": "Implemented a JAX-compiled rough-volatility filter paired with online conformal prediction intervals, fed by a streaming SQL/Parquet tick store.",
+      "tradeoffs": "Sacrificed multi-day horizon smoothness for rapid 5-minute regime adaptation using exponential forgetting factors.",
+      "result": "Achieved 94.8% empirical coverage at 95% nominal target across 2024–2026 tick data, improving risk-adjusted returns by 1.9x.",
+      "metrics": [
+        { "label": "Target Coverage", "value": "94.8%" },
+        { "label": "Step Latency", "value": "0.8 ms" },
+        { "label": "Sharpe Lift", "value": "1.9x" }
+      ],
+      "links": {
+        "repo": "https://github.com/alhasanmolla/quant-regime-engine",
+        "demo": ""
+      }
+    },
+    {
+      "id": "proj-lakehouse-elt",
+      "title": "End-to-End Lakehouse & Feature Pipeline (Airflow + SQL)",
+      "subtitle": "Automated ELT orchestration with point-in-time joins and BI executive layer",
+      "tags": ["Data Engineering", "Data Science", "MLOps"],
+      "year": "2025",
+      "impact": "12M+ daily events · Zero data leakage",
+      "problem": "Fragmented SQL scripts and manual CSV exports caused training-serving skew and 6-hour delays in executive Power BI/Tableau dashboards.",
+      "architecture": "Architected an Apache Airflow (Astro CLI) DAG suite transforming raw event streams into dimensional SQL models, automated A/B test metric tables, and versioned ML feature snapshots.",
+      "tradeoffs": "Adopted micro-batch 15-minute ELT windows instead of full Flink streaming to minimize operational complexity for a 4-person data team.",
+      "result": "Cut pipeline SLA from 6 hours to 14 minutes, eliminated target leakage in churn models, and unified executive BI reporting.",
+      "metrics": [
+        { "label": "Daily Events", "value": "12M+" },
+        { "label": "SLA Reduction", "value": "6h -> 14m" },
+        { "label": "Uptime", "value": "99.95%" }
+      ],
+      "links": {
+        "repo": "https://github.com/alhasanmolla/astro-lakehouse-elt",
+        "demo": ""
+      }
+    },
+    {
+      "id": "proj-lora-finetune",
+      "title": "Domain-Adapted Financial & Legal Reasoning Fine-Tuning",
+      "subtitle": "QLoRA + DPO alignment pipeline with deterministic evaluation harness",
+      "tags": ["Fine-Tuning", "LLM", "Applied AI"],
+      "year": "2025",
+      "impact": "+19.4% accuracy on domain extraction benchmarks",
+      "problem": "General-purpose 7B models hallucinated regulatory clauses and miscalculated multi-step financial ratios.",
+      "architecture": "Curated 45k synthetic + verified preference pairs, fine-tuned with QLoRA in PyTorch, and aligned via DPO with automated LaTeX/JSON schema verification.",
+      "tradeoffs": "Used rank-32 LoRA adapters over full-parameter fine-tuning to fit training on a single 4xA100 node with reproducible seeds.",
+      "result": "Outperformed GPT-4o-mini on internal structured extraction by +19.4% while running fully on-premise.",
+      "metrics": [
+        { "label": "Benchmark Lift", "value": "+19.4%" },
+        { "label": "Hardware", "value": "4x A100" },
+        { "label": "JSON Validity", "value": "99.7%" }
+      ],
+      "links": {
+        "repo": "https://github.com/alhasanmolla/domain-dpo-harness",
+        "demo": ""
+      }
+    },
+    {
+      "id": "proj-edge-anomaly",
+      "title": "Quantized Edge Telemetry Anomaly Detector",
+      "subtitle": "INT8 TensorFlow Lite / ONNX inference on constrained industrial hardware",
+      "tags": ["Embedded", "ML Engineering", "Applied AI"],
+      "year": "2024",
+      "impact": "3.4MB footprint · 4.2ms inference on ARM Cortex",
+      "problem": "Cloud round-trips for high-frequency sensor anomaly detection were too slow and unreliable in low-connectivity environments.",
+      "architecture": "Trained a lightweight 1D-CNN autoencoder in Keras/TensorFlow, applied post-training INT8 quantization, and deployed to edge nodes with Prometheus telemetry.",
+      "tradeoffs": "Accepted a 0.6% recall drop from FP32 to INT8 to fit within strict 4MB RAM and 5ms latency budgets.",
+      "result": "Deployed across 120+ edge units with zero missed critical faults over 9 months.",
+      "metrics": [
+        { "label": "Model Size", "value": "3.4 MB" },
+        { "label": "Edge Latency", "value": "4.2 ms" },
+        { "label": "False Alarms", "value": "< 0.2%" }
+      ],
+      "links": {
+        "repo": "https://github.com/alhasanmolla/edge-int8-anomaly",
+        "demo": ""
+      }
+    }
+  ],
+  "impact": {
+    "deployments": [
+      {
+        "title": "Enterprise LLM Cost & Latency Optimization",
+        "org": "Fintech / SaaS Production",
+        "detail": "Designed and shipped multi-tier model routing + Airflow feature pipelines, saving $4.2M+ annualized compute and data engineering overhead."
+      },
+      {
+        "title": "Quantitative Risk & Conformal Hedging",
+        "org": "Systematic Research",
+        "detail": "Deployed online conformal volatility bounds in JAX, reducing tail-drawdown exposure by 28% during 2025–2026 regime shifts."
+      }
+    ],
+    "service": [
+      "Reviewer: NeurIPS (2025, 2026), ICML (2025, 2026), ICLR (2026)",
+      "Program Committee: ICLR Workshop on Verifiable AI (2026)"
+    ],
+    "talks": [
+      {
+        "title": "Theory-to-Code: Spectral Preconditioning at Scale",
+        "venue": "NeurIPS 2026 Oral / Spotlight Session",
+        "year": "2026",
+        "link": "https://example.com/talk-neurips26"
+      },
+      {
+        "title": "Building Zero-Leakage Feature Stores with Airflow & SQL",
+        "venue": "Data Engineering & MLOps Summit",
+        "year": "2025",
+        "link": "https://example.com/talk-de25"
+      }
+    ]
+  },
+  "news": [
+    {
+      "date": "2026-11",
+      "text": "Released preprint on Latency-Constrained MoE Scaling Laws with full JAX/PyTorch reproduction configs."
+    },
+    {
+      "date": "2026-09",
+      "text": "Paper on Spectral Preconditioning accepted to NeurIPS 2026."
+    },
+    {
+      "date": "2026-05",
+      "text": "jax-spectral-opt crossed 1,000 GitHub stars."
+    },
+    {
+      "date": "2026-03",
+      "text": "Presented Constrained Dual Ascent for PRMs at ICLR 2026 Workshop."
+    },
+    {
+      "date": "2025-12",
+      "text": "Served as Reviewer for ICLR 2026 and NeurIPS 2025."
+    },
+    {
+      "date": "2025-07",
+      "text": "Presented Conformal Risk Control for Non-Stationary Financial Time Series at ICML 2025."
+    }
+  ],
+  "notes": [
+    {
+      "id": "note-spectral-norm",
+      "title": "Why AdamW Fails Under Heavy-Tailed Gradients (and How Spectral Clipping Fixes It)",
+      "date": "2026-10-14",
+      "tag": "Theory-to-Code",
+      "summary": "A 5-minute derivation connecting α-stable gradient noise to preconditioner blow-up, with a 12-line PyTorch/JAX fix.",
+      "body": "When transformer attention gradients exhibit heavy-tailed noise (α < 2), the second-moment EMA v_t in AdamW experiences rare, massive spikes that take O(1/(1-β_2)) steps to decay. By projecting the gradient covariance onto its top-k spectral subspace and applying soft singular-value clipping before the EMA update, we preserve fast curvature adaptation while bounding the effective step size."
+    },
+    {
+      "id": "note-point-in-time",
+      "title": "Postmortem: Silent Target Leakage in Rolling SQL Feature Joins",
+      "date": "2025-08-22",
+      "tag": "Data Engineering",
+      "summary": "How an off-by-one timestamp boundary inflated offline AUC by +0.09 and how we caught it with Airflow assertions.",
+      "body": "A classic failure mode in time-series feature engineering is joining events using `event_ts <= label_ts` when `event_ts` represents ingestion time rather than availability time. Adding an explicit `available_at` watermark and an automated Airflow pre-commit assertion eliminated the discrepancy."
+    },
+    {
+      "id": "note-conformal-coverage",
+      "title": "Ablation Note: Exponentially Weighted Quantile Tracking in Non-Stationary Markets",
+      "date": "2025-04-09",
+      "tag": "Quant",
+      "summary": "Comparing fixed-window vs. adaptive-step conformal calibration across 2024–2025 volatility spikes.",
+      "body": "Fixed-window conformal prediction reacts too slowly to sudden volatility clustering. Using an adaptive learning rate γ_t proportional to recent miscoverage streaks restores 95% empirical coverage within 12–18 ticks."
+    }
+  ]
+}

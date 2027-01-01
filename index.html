@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al Hasan Molla — AI Researcher · Quantitative Researcher · Strategic Data Scientist</title>
+  <meta name="description" content="Portfolio of Al Hasan Molla: AI Research, Quantitative Modeling, LLM Systems, ML Engineering, and Data Engineering." />
+
+  <!-- Google Scholar Citation Meta Tags (dynamically updated from portfolio.json) -->
+  <meta name="citation_title" content="Spectral Preconditioning for Heavy-Tailed Stochastic Optimization in Large Language Models" />
+  <meta name="citation_author" content="Al Hasan Molla" />
+  <meta name="citation_pdf_url" content="https://arxiv.org/abs/2601.00001" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --surface-2: #f3f4f6;
+      --text: #111827;
+      --text-muted: #4b5563;
+      --border: #e5e7eb;
+      --accent: #0f172a;
+      --accent-fg: #ffffff;
+      --link: #2563eb;
+      --badge-bg: #eef2ff;
+      --badge-text: #3730a3;
+      --success: #059669;
+      --glass: rgba(250, 250, 250, 0.82);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+      --radius: 10px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0a0a0c;
+      --surface: #121317;
+      --surface-2: #1b1d24;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #262932;
+      --accent: #f8fafc;
+      --accent-fg: #0a0a0c;
+      --link: #60a5fa;
+      --badge-bg: #1e293b;
+      --badge-text: #93c5fd;
+      --success: #34d399;
+      --glass: rgba(10, 10, 12, 0.82);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: inherit; cursor: pointer; }
+    code, pre { font-family: var(--font-mono); }
+
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* Sticky Glass Topbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      gap: 1rem;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    nav { display: flex; align-items: center; gap: 0.25rem; }
+    .nav-item { position: relative; }
+    .nav-link {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.45rem 0.75rem;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      transition: color 0.15s, background 0.15s;
+    }
+    .nav-link:hover, .nav-link[aria-current="page"] {
+      color: var(--text);
+      background: var(--surface-2);
+      text-decoration: none;
+    }
+
+    /* Research Dropdown */
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 190px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+      padding: 0.35rem;
+      z-index: 60;
+    }
+    .nav-item:hover .dropdown-menu,
+    .nav-item:focus-within .dropdown-menu { display: block; }
+    .dropdown-menu button {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.45rem 0.65rem;
+      font-size: 0.825rem;
+      border-radius: 5px;
+    }
+    .dropdown-menu button:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: 0.5rem; }
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 0.4rem 0.6rem;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .icon-btn:hover { background: var(--surface-2); }
+    .hamburger { display: none; }
+
+    @media (max-width: 820px) {
+      nav.desktop-nav { display: none; }
+      .hamburger { display: inline-flex; }
+    }
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      padding: 0.75rem 1.25rem 1rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      gap: 0.35rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu button {
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      padding: 0.5rem 0.25rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    /* Sections */
+    main { padding: 2.5rem 0 4rem; }
+    section { padding: 2.5rem 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0;
+    }
+    .section-sub { color: var(--text-muted); font-size: 0.9rem; margin: 0.25rem 0 0; }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: start;
+      padding-top: 1rem;
+    }
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-avatar-wrap { order: -1; }
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      margin-bottom: 0.85rem;
+    }
+    .status-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--success);
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.5rem;
+    }
+    .hero-role {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin: 0 0 1rem;
+    }
+    .hero-thesis {
+      font-size: 1.02rem;
+      max-width: 66ch;
+      margin: 0 0 1.5rem;
+    }
+    .hero-avatar-wrap {
+      width: 132px;
+      height: 132px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .hero-avatar-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .cta-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn:hover { background: var(--surface-2); text-decoration: none; }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { opacity: 0.9; background: var(--accent); }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0 2rem;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      box-shadow: var(--shadow);
+    }
+    .metric-val { font-size: 1.65rem; font-weight: 700; letter-spacing: -0.02em; }
+    .metric-label { font-size: 0.85rem; font-weight: 600; margin-top: 0.15rem; }
+    .metric-detail { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+    .bio-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+    .bio-box h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+    .bio-box p { margin: 0; color: var(--text-muted); font-size: 0.94rem; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .chip {
+      font-size: 0.78rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .stack-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+    }
+    .stack-card h4 { margin: 0 0 0.65rem; font-size: 0.9rem; font-weight: 600; }
+
+    /* Controls & Filter Bars */
+    .tabs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.825rem;
+      font-weight: 500;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+    .input, select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-family: inherit;
+    }
+    .input { flex: 1; min-width: 200px; }
+
+    /* Cards */
+    .cards-list { display: flex; flex-direction: column; gap: 1rem; }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem 1.3rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .venue-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+    }
+    .repro-badges { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+    .repro-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .card-title { font-size: 1.03rem; font-weight: 600; margin: 0; line-height: 1.35; }
+    .authors { font-size: 0.85rem; color: var(--text-muted); }
+    .tldr { font-size: 0.88rem; color: var(--text); margin: 0.15rem 0; }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.35rem; }
+    .btn-sm {
+      font-size: 0.78rem;
+      padding: 0.28rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .btn-sm:hover { opacity: 0.85; text-decoration: none; }
+
+    .install-box {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      background: var(--surface-2);
+      padding: 0.4rem 0.65rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      display: inline-block;
+    }
+    .takeaway-box {
+      font-size: 0.84rem;
+      background: var(--surface-2);
+      border-left: 3px solid var(--link);
+      padding: 0.55rem 0.75rem;
+      border-radius: 0 6px 6px 0;
+      color: var(--text-muted);
+    }
+
+    /* Timeline */
+    .timeline { display: flex; flex-direction: column; gap: 0.75rem; }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+    .timeline-date { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .modal-section { margin-bottom: 1rem; }
+    .modal-section h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin: 0 0 0.25rem;
+    }
+    .modal-section p { margin: 0; font-size: 0.92rem; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--accent);
+      color: var(--accent-fg);
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 120;
+    }
+    .toast.show { opacity: 1; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 0;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#about" class="brand" id="nav-brand">Al Hasan Molla</a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link" data-nav="about">About</a>
+        <div class="nav-item">
+          <a href="#research" class="nav-link" data-nav="research">Research ▾</a>
+          <div class="dropdown-menu" role="menu">
+            <button type="button" onclick="selectResearchTab('main_track')">Main Track</button>
+            <button type="button" onclick="selectResearchTab('workshops')">Workshops</button>
+            <button type="button" onclick="selectResearchTab('preprints')">Preprints</button>
+            <button type="button" onclick="selectResearchTab('rejected')">Rejected / Archive</button>
+            <button type="button" onclick="selectResearchTab('open_source')">Open Source</button>
+          </div>
+        </div>
+        <a href="#projects" class="nav-link" data-nav="projects">Projects</a>
+        <a href="#impact" class="nav-link" data-nav="impact">Impact &amp; Talks</a>
+        <a href="#notes" class="nav-link" data-nav="notes">Notes</a>
+        <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark or light theme">Theme</button>
+        <button type="button" class="icon-btn hamburger" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">Menu</button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <button type="button" onclick="navTo('about')">About</button>
+      <button type="button" onclick="navTo('research')">Research</button>
+      <button type="button" onclick="navTo('projects')">Projects</button>
+      <button type="button" onclick="navTo('impact')">Impact &amp; Talks</button>
+      <button type="button" onclick="navTo('notes')">Notes</button>
+      <button type="button" onclick="navTo('contact')">Contact</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. ABOUT -->
+    <section id="about" aria-labelledby="about-heading">
+      <div class="hero">
+        <div>
+          <div class="status-badge"><span class="status-dot"></span><span id="hero-status"></span></div>
+          <h1 id="about-heading">Al Hasan Molla</h1>
+          <p class="hero-role" id="hero-role"></p>
+          <p class="hero-thesis" id="hero-thesis"></p>
+          <div class="cta-row" id="hero-cta"></div>
+        </div>
+        <div class="hero-avatar-wrap" id="hero-avatar">AHM</div>
+      </div>
+
+      <div class="metrics-grid" id="hero-metrics"></div>
+
+      <div class="bio-box">
+        <h3>Biography</h3>
+        <p id="bio-text"></p>
+      </div>
+
+      <div style="margin-bottom: 1.75rem;">
+        <h3 style="font-size: 1rem; margin: 0 0 0.65rem;">Research Interests</h3>
+        <div class="chips" id="research-interests"></div>
+      </div>
+
+      <div>
+        <h3 style="font-size: 1rem; margin: 0 0 0.25rem;">Technical Stack &amp; Tools</h3>
+        <p class="section-sub">End-to-end execution across research, ML engineering, data engineering, and production systems.</p>
+        <div class="stack-grid" id="tech-stack"></div>
+      </div>
+    </section>
+
+    <!-- 2. RESEARCH -->
+    <section id="research" aria-labelledby="research-heading">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="research-heading">Research</h2>
+          <p class="section-sub">Peer-reviewed publications, preprints, constructive archive, and open-source tooling.</p>
+        </div>
+      </div>
+
+      <div class="tabs-row" role="tablist" id="research-tabs">
+        <button class="tab-btn active" data-rtab="main_track" role="tab">Main Track</button>
+        <button class="tab-btn" data-rtab="workshops" role="tab">Workshops</button>
+        <button class="tab-btn" data-rtab="preprints" role="tab">Preprints</button>
+        <button class="tab-btn" data-rtab="rejected" role="tab">Rejected / Archive</button>
+        <button class="tab-btn" data-rtab="open_source" role="tab">Open Source</button>
+      </div>
+
+      <div class="filter-bar">
+        <input type="search" class="input" id="research-search" placeholder="Search papers, authors, venues, or keywords..." aria-label="Search research" />
+        <select id="research-sort" aria-label="Sort research">
+          <option value="year-desc">Sort: Year (Newest)</option>
+          <option value="citations-desc">Sort: Citations (High → Low)</option>
+        </select>
+      </div>
+
+      <div class="chips" id="research-tags" style="margin-bottom: 1.15rem;"></div>
+      <div class="cards-list" id="research-list"></div>
+    </section>
+
+    <!-- 3. PROJECTS (SINGLE UNIFIED SECTION) -->
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="projects-heading">Projects</h2>
+          <p class="section-sub">Unified engineering &amp; quantitative systems portfolio. Click any card for the full case study.</p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <input type="search" class="input" id="project-search" placeholder="Search projects by title, architecture, or metric..." aria-label="Search projects" />
+      </div>
+      <div class="chips" id="project-tags" style="margin-bottom: 1.25rem;"></div>
+      <div class="cards-grid" id="projects-grid"></div>
+    </section>
+
+    <!-- 4. IMPACT & TALKS -->
+    <section id="impact" aria-labelledby="impact-heading">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="impact-heading">Impact &amp; Talks</h2>
+          <p class="section-sub">Production deployments, academic service, invited talks, and recent news.</p>
+        </div>
+      </div>
+
+      <div class="cards-grid" style="margin-bottom: 1.75rem;">
+        <div class="card">
+          <h3 class="card-title">Industry Impact &amp; Deployments</h3>
+          <div id="impact-deployments" style="display:flex;flex-direction:column;gap:0.75rem;"></div>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Reviewing &amp; Academic Service</h3>
+          <ul id="impact-service" style="margin:0;padding-left:1.1rem;font-size:0.88rem;color:var(--text-muted);"></ul>
+          <h3 class="card-title" style="margin-top:0.75rem;">Selected Talks</h3>
+          <div id="impact-talks" style="display:flex;flex-direction:column;gap:0.5rem;"></div>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="font-size:1rem;margin:0 0 0.85rem;">News Timeline</h3>
+        <div class="timeline" id="news-timeline"></div>
+        <button type="button" class="btn-sm" id="news-expand" style="margin-top:0.85rem;display:none;">Show all news</button>
+      </div>
+    </section>
+
+    <!-- 5. NOTES -->
+    <section id="notes" aria-labelledby="notes-heading">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="notes-heading">Notes</h2>
+          <p class="section-sub">Concise theory-to-code derivations, ablation notes, and engineering postmortems.</p>
+        </div>
+      </div>
+      <div class="cards-grid" id="notes-grid"></div>
+    </section>
+
+    <!-- 6. CONTACT -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title" id="contact-heading">Contact</h2>
+          <p class="section-sub">Open to research collaborations, Quantitative / Research Scientist roles, and advisory.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="cta-row" id="contact-links" style="margin-bottom:0;"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span id="footer-text">© 2027 Al Hasan Molla · Built as a zero-server static portfolio.</span>
+    </div>
+  </footer>
+
+  <!-- Case Study / Note Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-title" style="margin:0;font-size:1.2rem;"></h3>
+          <p id="modal-subtitle" style="margin:0.25rem 0 0;color:var(--text-muted);font-size:0.88rem;"></p>
+        </div>
+        <button type="button" class="icon-btn" id="modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const DEFAULT_PORTFOLIO = {
+      profile: {
+        name: "Al Hasan Molla",
+        title: "AI Researcher · Quantitative Researcher · Strategic Data Scientist",
+        statusBadge: "Open to Research Scientist & Quant Roles (2027)",
+        avatar: "./assets/avatar.jpg",
+        thesis: "I study the intersection of optimization theory, LLM systems, and quantitative modeling—translating statistical guarantees into production-grade ML systems and end-to-end data pipelines.",
+        biography: "I am an AI Researcher and Strategic Data Scientist working across machine learning engineering, data engineering, and quantitative research.",
+        researchInterests: ["Optimization Theory", "LLM Systems & Reasoning", "Quantitative Modeling", "Theory-to-Code", "Statistical Learning Theory"],
+        metrics: [
+          { label: "Publications & Preprints", value: "7", detail: "NeurIPS, ICML, ICLR Workshops & arXiv" },
+          { label: "Production ML Impact", value: "$4.2M+", detail: "Annualized value across forecasting & risk" },
+          { label: "Open-Source Tooling", value: "1.8k+", detail: "GitHub stars across research & MLOps repos" }
+        ]
+      },
+      links: {
+        cvAcademic: "./assets/cv-academic.pdf",
+        cvIndustry: "./assets/cv-industry.pdf",
+        email: "alhasan.research@example.com",
+        scholar: "https://scholar.google.com/",
+        github: "https://github.com/alhasanmolla",
+        linkedin: "https://linkedin.com/in/alhasanmolla",
+        orcid: "", twitter: "", arxiv: "", openreview: "", huggingface: ""
+      },
+      techStack: [],
+      research: { main_track: [], workshops: [], preprints: [], rejected: [], open_source: [] },
+      projects: [],
+      impact: { deployments: [], service: [], talks: [] },
+      news: [],
+      notes: []
+    };
+
+    let DATA = DEFAULT_PORTFOLIO;
+    let activeResearchTab = "main_track";
+    let activeResearchTag = "All";
+    let activeProjectTag = "All";
+    let showAllNews = false;
+
+    const PROFILE_LABELS = [
+      ["scholar", "Google Scholar"],
+      ["github", "GitHub"],
+      ["linkedin", "LinkedIn"],
+      ["orcid", "ORCID"],
+      ["twitter", "X (Twitter)"],
+      ["arxiv", "arXiv"],
+      ["openreview", "OpenReview"],
+      ["huggingface", "Hugging Face"]
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function copyText(text, label = "Copied to clipboard") {
+      navigator.clipboard?.writeText(text).then(() => showToast(label)).catch(() => showToast(label));
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem("theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = saved || (prefersDark ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+      document.getElementById("theme-toggle").textContent = theme === "dark" ? "Light" : "Dark";
+    }
+
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      const next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+      document.getElementById("theme-toggle").textContent = next === "dark" ? "Light" : "Dark";
+    });
+
+    document.getElementById("menu-toggle").addEventListener("click", (e) => {
+      const menu = document.getElementById("mobile-menu");
+      const open = menu.classList.toggle("open");
+      e.currentTarget.setAttribute("aria-expanded", String(open));
+    });
+
+    function navTo(id) {
+      document.getElementById("mobile-menu").classList.remove("open");
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function selectResearchTab(tab) {
+      activeResearchTab = tab;
+      activeResearchTag = "All";
+      document.querySelectorAll("#research-tabs .tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.rtab === tab);
+      });
+      renderResearch();
+      navTo("research");
+    }
+
+    document.querySelectorAll("#research-tabs .tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeResearchTab = btn.dataset.rtab;
+        activeResearchTag = "All";
+        document.querySelectorAll("#research-tabs .tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderResearch();
+      });
+    });
+
+    document.getElementById("research-search").addEventListener("input", renderResearch);
+    document.getElementById("research-sort").addEventListener("change", renderResearch);
+    document.getElementById("project-search").addEventListener("input", renderProjects);
+
+    function renderProfileLinks(containerId, includeEmail = true) {
+      const el = document.getElementById(containerId);
+      const links = DATA.links || {};
+      let html = "";
+      if (links.cvAcademic) {
+        html += `<a class="btn btn-primary" href="${links.cvAcademic}" target="_blank" rel="noopener">Academic CV (PDF)</a>`;
+      }
+      if (links.cvIndustry) {
+        html += `<a class="btn" href="${links.cvIndustry}" target="_blank" rel="noopener">1-Page Industry CV (PDF)</a>`;
+      }
+      if (includeEmail && links.email) {
+        html += `<button type="button" class="btn" onclick="copyText('${links.email}', 'Email copied: ${links.email}')">Copy Email</button>`;
+      }
+      PROFILE_LABELS.forEach(([key, label]) => {
+        if (links[key] && links[key].trim() !== "") {
+          html += `<a class="btn" href="${links[key]}" target="_blank" rel="noopener">${label}</a>`;
+        }
+      });
+      el.innerHTML = html;
+    }
+
+    function renderAbout() {
+      const p = DATA.profile;
+      document.getElementById("nav-brand").textContent = p.name;
+      document.getElementById("about-heading").textContent = p.name;
+      document.getElementById("hero-status").textContent = p.statusBadge || "";
+      document.getElementById("hero-role").textContent = p.title || "";
+      document.getElementById("hero-thesis").textContent = p.thesis || "";
+      document.getElementById("bio-text").textContent = p.biography || "";
+
+      const avatarWrap = document.getElementById("hero-avatar");
+      if (p.avatar) {
+        const img = new Image();
+        img.src = p.avatar;
+        img.alt = p.name;
+        img.onload = () => { avatarWrap.innerHTML = ""; avatarWrap.appendChild(img); };
+      }
+
+      renderProfileLinks("hero-cta", true);
+      renderProfileLinks("contact-links", true);
+
+      document.getElementById("hero-metrics").innerHTML = (p.metrics || []).map(m => `
+        <div class="metric-card">
+          <div class="metric-val">${m.value}</div>
+          <div class="metric-label">${m.label}</div>
+          <div class="metric-detail">${m.detail}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("research-interests").innerHTML = (p.researchInterests || []).map(i =>
+        `<span class="chip">${i}</span>`
+      ).join("");
+
+      document.getElementById("tech-stack").innerHTML = (DATA.techStack || []).map(cat => `
+        <div class="stack-card">
+          <h4>${cat.category}</h4>
+          <div class="chips">${(cat.items || []).map(item => `<span class="chip">${item}</span>`).join("")}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderResearch() {
+      const items = (DATA.research && DATA.research[activeResearchTab]) || [];
+      const query = document.getElementById("research-search").value.trim().toLowerCase();
+      const sort = document.getElementById("research-sort").value;
+
+      const allTags = ["All", ...new Set(items.flatMap(i => i.tags || []))];
+      document.getElementById("research-tags").innerHTML = allTags.map(tag => `
+        <button type="button" class="tab-btn ${activeResearchTag === tag ? "active" : ""}" onclick="setResearchTag('${tag}')">${tag}</button>
+      `).join("");
+
+      let filtered = items.filter(item => {
+        const matchTag = activeResearchTag === "All" || (item.tags || []).includes(activeResearchTag);
+        const hay = `${item.title} ${(item.authors || []).join(" ")} ${item.venue} ${item.tldr}`.toLowerCase();
+        return matchTag && (!query || hay.includes(query));
+      });
+
+      filtered.sort((a, b) => sort === "citations-desc" ? (b.citations || 0) - (a.citations || 0) : (b.year || 0) - (a.year || 0));
+
+      const listEl = document.getElementById("research-list");
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="card"><p class="tldr" style="color:var(--text-muted)">No entries match the current filter.</p></div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => {
+        const authorsHtml = (item.authors || []).map(a =>
+          a === item.selfName ? `<strong>${a}</strong>` : a
+        ).join(", ");
+
+        const reproHtml = (item.reproducibility || []).map(r => `<span class="repro-badge">${r}</span>`).join("");
+        const links = item.links || {};
+        let actionsHtml = "";
+        if (links.pdf) actionsHtml += `<a class="btn-sm" href="${links.pdf}" target="_blank" rel="noopener">PDF / arXiv</a>`;
+        if (links.code) actionsHtml += `<a class="btn-sm" href="${links.code}" target="_blank" rel="noopener">Code</a>`;
+        if (links.slides) actionsHtml += `<a class="btn-sm" href="${links.slides}" target="_blank" rel="noopener">Slides</a>`;
+        if (links.poster) actionsHtml += `<a class="btn-sm" href="${links.poster}" target="_blank" rel="noopener">Poster</a>`;
+        if (item.bibtex) {
+          actionsHtml += `<button type="button" class="btn-sm" onclick='copyBibtex(${JSON.stringify(item.bibtex)})'>Copy BibTeX</button>`;
+        }
+
+        const extraHtml = [
+          item.lastUpdated ? `<div class="authors">Last updated: ${item.lastUpdated}</div>` : "",
+          item.installSnippet ? `<div><span class="install-box">$ ${item.installSnippet}</span> <span class="authors" style="margin-left:0.5rem;">${item.starsNote || ""}</span></div>` : "",
+          item.reviewerTakeaway ? `<div class="takeaway-box"><strong>Reviewer Takeaway:</strong> ${item.reviewerTakeaway}${item.nextIteration ? ` · <a href="${item.nextIteration}" target="_blank" rel="noopener">Next Iteration →</a>` : ""}</div>` : "",
+          (item.venueHistory && item.venueHistory.length) ? `<div class="authors">History: ${item.venueHistory.join(" · ")}</div>` : ""
+        ].join("");
+
+        return `
+          <article class="card">
+            <div class="card-top">
+              <span class="venue-badge">${item.venue} · ${item.year}</span>
+              <div class="repro-badges">${reproHtml}</div>
+            </div>
+            <h3 class="card-title">${item.title}</h3>
+            <div class="authors">${authorsHtml}</div>
+            <p class="tldr">${item.tldr}</p>
+            ${extraHtml}
+            <div class="card-actions">${actionsHtml}</div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function setResearchTag(tag) {
+      activeResearchTag = tag;
+      renderResearch();
+    }
+
+    function copyBibtex(bib) {
+      copyText(bib, "BibTeX copied to clipboard");
+    }
+
+    function renderProjects() {
+      const items = DATA.projects || [];
+      const query = document.getElementById("project-search").value.trim().toLowerCase();
+      const allTags = ["All", ...new Set(items.flatMap(p => p.tags || []))];
+
+      document.getElementById("project-tags").innerHTML = allTags.map(tag => `
+        <button type="button" class="tab-btn ${activeProjectTag === tag ? "active" : ""}" onclick="setProjectTag('${tag}')">${tag}</button>
+      `).join("");
+
+      const filtered = items.filter(p => {
+        const matchTag = activeProjectTag === "All" || (p.tags || []).includes(activeProjectTag);
+        const hay = `${p.title} ${p.subtitle} ${p.impact} ${(p.tags || []).join(" ")}`.toLowerCase();
+        return matchTag && (!query || hay.includes(query));
+      });
+
+      document.getElementById("projects-grid").innerHTML = filtered.map(p => `
+        <article class="card" style="cursor:pointer;" onclick='openProjectModal(${JSON.stringify(p.id)})'>
+          <div class="card-top">
+            <span class="venue-badge">${p.year}</span>
+            <span style="font-size:0.78rem;color:var(--success);font-weight:600;">${p.impact || ""}</span>
+          </div>
+          <h3 class="card-title">${p.title}</h3>
+          <p class="tldr" style="color:var(--text-muted);">${p.subtitle}</p>
+          <div class="chips" style="margin-top:auto;padding-top:0.35rem;">
+            ${(p.tags || []).map(t => `<span class="chip">${t}</span>`).join("")}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function setProjectTag(tag) {
+      activeProjectTag = tag;
+      renderProjects();
+    }
+
+    function openProjectModal(id) {
+      const p = (DATA.projects || []).find(x => x.id === id);
+      if (!p) return;
+      document.getElementById("modal-title").textContent = p.title;
+      document.getElementById("modal-subtitle").textContent = `${p.subtitle} · ${p.year}`;
+      const metricsHtml = (p.metrics || []).length ? `
+        <div class="metrics-grid" style="margin:0.75rem 0 1rem;">
+          ${p.metrics.map(m => `<div class="metric-card"><div class="metric-val" style="font-size:1.25rem;">${m.value}</div><div class="metric-label">${m.label}</div></div>`).join("")}
+        </div>` : "";
+      document.getElementById("modal-body").innerHTML = `
+        ${metricsHtml}
+        <div class="modal-section"><h4>Problem</h4><p>${p.problem || ""}</p></div>
+        <div class="modal-section"><h4>Architecture</h4><p>${p.architecture || ""}</p></div>
+        <div class="modal-section"><h4>Trade-offs</h4><p>${p.tradeoffs || ""}</p></div>
+        <div class="modal-section"><h4>Result</h4><p>${p.result || ""}</p></div>
+        <div class="card-actions">
+          ${p.links?.repo ? `<a class="btn-sm" href="${p.links.repo}" target="_blank" rel="noopener">GitHub Repo</a>` : ""}
+          ${p.links?.demo ? `<a class="btn-sm" href="${p.links.demo}" target="_blank" rel="noopener">Live Demo</a>` : ""}
+        </div>
+      `;
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+
+    function openNoteModal(id) {
+      const n = (DATA.notes || []).find(x => x.id === id);
+      if (!n) return;
+      document.getElementById("modal-title").textContent = n.title;
+      document.getElementById("modal-subtitle").textContent = `${n.date} · ${n.tag}`;
+      document.getElementById("modal-body").innerHTML = `<p style="font-size:0.95rem;line-height:1.7;">${n.body}</p>`;
+      document.getElementById("modal-backdrop").classList.add("open");
+    }
+
+    document.getElementById("modal-close").addEventListener("click", () => {
+      document.getElementById("modal-backdrop").classList.remove("open");
+    });
+    document.getElementById("modal-backdrop").addEventListener("click", (e) => {
+      if (e.target === e.currentTarget) e.currentTarget.classList.remove("open");
+    });
+
+    function renderImpactAndNews() {
+      const imp = DATA.impact || {};
+      document.getElementById("impact-deployments").innerHTML = (imp.deployments || []).map(d => `
+        <div>
+          <div style="font-weight:600;font-size:0.92rem;">${d.title} <span style="color:var(--text-muted);font-weight:400;">· ${d.org}</span></div>
+          <div style="font-size:0.86rem;color:var(--text-muted);">${d.detail}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("impact-service").innerHTML = (imp.service || []).map(s => `<li>${s}</li>`).join("");
+      document.getElementById("impact-talks").innerHTML = (imp.talks || []).map(t => `
+        <div style="font-size:0.88rem;">
+          <strong>${t.title}</strong> — <span style="color:var(--text-muted);">${t.venue} (${t.year})</span>
+          ${t.link ? ` · <a href="${t.link}" target="_blank" rel="noopener">Slides/Video</a>` : ""}
+        </div>
+      `).join("");
+
+      const news = DATA.news || [];
+      const visible = showAllNews ? news : news.slice(0, 5);
+      document.getElementById("news-timeline").innerHTML = visible.map(n => `
+        <div class="timeline-item">
+          <div class="timeline-date">${n.date}</div>
+          <div>${n.text}</div>
+        </div>
+      `).join("");
+
+      const expandBtn = document.getElementById("news-expand");
+      if (news.length > 5 && !showAllNews) {
+        expandBtn.style.display = "inline-flex";
+        expandBtn.onclick = () => { showAllNews = true; renderImpactAndNews(); };
+      } else {
+        expandBtn.style.display = "none";
+      }
+    }
+
+    function renderNotes() {
+      document.getElementById("notes-grid").innerHTML = (DATA.notes || []).map(n => `
+        <article class="card" style="cursor:pointer;" onclick='openNoteModal(${JSON.stringify(n.id)})'>
+          <div class="card-top">
+            <span class="venue-badge">${n.tag}</span>
+            <span class="timeline-date">${n.date}</span>
+          </div>
+          <h3 class="card-title">${n.title}</h3>
+          <p class="tldr" style="color:var(--text-muted);">${n.summary}</p>
+        </article>
+      `).join("");
+    }
+
+    async function boot() {
+      initTheme();
+      try {
+        const res = await fetch("./data/portfolio.json", { cache: "no-store" });
+        if (res.ok) DATA = await res.json();
+      } catch (_) {
+        // Fallback to embedded DEFAULT_PORTFOLIO under file:// preview
+      }
+      renderAbout();
+      renderResearch();
+      renderProjects();
+      renderImpactAndNews();
+      renderNotes();
+    }
+
+    boot();
+  </script>
+</body>
+</html>
