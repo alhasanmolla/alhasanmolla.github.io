@@ -1184,6 +1184,14 @@
         if (item.bibtex) {
           actionsHtml += `<button type="button" class="btn-sm" onclick='copyBibtex(${JSON.stringify(item.bibtex)})'>Copy BibTeX</button>`;
         }
+        if (activeResearchTab === "open_source") {
+          const isContrib = item.subCategory === "Contributed Open Source";
+          const subLabel = isContrib ? "Contributed Open Source" : "Research Open Source";
+          const subStyle = isContrib
+            ? "background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;"
+            : "background:var(--badge-bg);color:var(--badge-text);border:1px solid var(--border);";
+          actionsHtml += `<span class="btn-sm" style="${subStyle}font-weight:600;cursor:default;">${subLabel}</span>`;
+        }
 
         const extraHtml = [
           item.lastUpdated ? `<div class="authors">Last updated: ${item.lastUpdated}</div>` : "",
