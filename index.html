@@ -1121,7 +1121,9 @@
       renderProfileLinks("contact-links", true);
 
       document.getElementById("hero-metrics").innerHTML = (p.metrics || []).map(m => {
-        const val = m.label === "Coming Soon" ? (DATA.research?.coming_soon || []).length : m.value;
+        let val = m.value;
+        if (m.label === "Coming Soon") val = (DATA.research?.coming_soon || []).length;
+        if (m.label === "Open Source Tools") val = (DATA.research?.open_source || []).length;
         return `
         <div class="metric-card">
           <div class="metric-val">${val}</div>
@@ -1167,7 +1169,7 @@
         return;
       }
 
-      listEl.innerHTML = filtered.map(item => {
+      const renderCard = (item) => {
         const authorsHtml = (item.authors || []).map(a =>
           a === item.selfName ? `<strong>${a}</strong>` : a
         ).join(", ");
@@ -1203,7 +1205,21 @@
             <div class="card-actions">${actionsHtml}</div>
           </article>
         `;
-      }).join("");
+      };
+
+      if (activeResearchTab === "open_source") {
+        const built = filtered.filter(i => i.subCategory !== "Contributed Open Source");
+        const contrib = filtered.filter(i => i.subCategory === "Contributed Open Source");
+        listEl.innerHTML = `
+          <h3 style="font-size:1rem;margin:0.25rem 0 0.5rem;">Research Open Source</h3>
+          ${built.length ? built.map(renderCard).join("") : `<div class="card"><p class="tldr" style="color:var(--text-muted)">No entries yet.</p></div>`}
+          <h3 style="font-size:1rem;margin:1rem 0 0.5rem;">Contributed Open Source</h3>
+          ${contrib.length ? contrib.map(renderCard).join("") : `<div class="card"><p class="tldr" style="color:var(--text-muted)">No entries yet.</p></div>`}
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(renderCard).join("");
     }
 
     function setResearchTag(tag) {

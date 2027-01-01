@@ -30,9 +30,9 @@
         "detail": "Upcoming research papers & technical notes in development"
       },
       {
-        "label": "Open-Source Tooling",
-        "value": "0",
-        "detail": "GitHub stars across research & MLOps repos"
+        "label": "Open Source Tools",
+        "value": "2",
+        "detail": "Research & Contribution"
       }
     ]
   },
@@ -302,6 +302,7 @@
         ],
         "selfName": "Al Hasan Molla",
         "venue": "Open Source",
+        "subCategory": "Research Open Source",
         "year": 2026,
         "citations": 0,
         "installSnippet": "pip install jax-spectral-opt",
@@ -333,6 +334,7 @@
         ],
         "selfName": "Al Hasan Molla",
         "venue": "Open Source",
+        "subCategory": "Research Open Source",
         "year": 2025,
         "citations": 0,
         "installSnippet": "pip install astro-feature-store",

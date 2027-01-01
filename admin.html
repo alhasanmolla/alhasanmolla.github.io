@@ -349,6 +349,7 @@
           <div class="grid-2">
             <div><label>Title</label><input value="${escapeAttr(p.title)}" oninput="DATA.research['${cat}'][${idx}].title=this.value" /></div>
             <div><label>Venue</label><input value="${escapeAttr(p.venue)}" oninput="DATA.research['${cat}'][${idx}].venue=this.value" /></div>
+            ${cat === "open_source" ? `<div><label>Sub-Category</label><select onchange="DATA.research['${cat}'][${idx}].subCategory=this.value"><option value="Research Open Source" ${p.subCategory !== "Contributed Open Source" ? "selected" : ""}>Research Open Source</option><option value="Contributed Open Source" ${p.subCategory === "Contributed Open Source" ? "selected" : ""}>Contributed Open Source</option></select></div>` : ""}
             <div><label>Year</label><input type="number" value="${p.year || 2026}" oninput="DATA.research['${cat}'][${idx}].year=Number(this.value)" /></div>
             <div><label>Tags (comma-separated)</label><input value="${escapeAttr((p.tags || []).join(', '))}" oninput="DATA.research['${cat}'][${idx}].tags=this.value.split(',').map(s=>s.trim()).filter(Boolean)" /></div>
             <div><label>PDF / arXiv URL</label><input value="${escapeAttr(p.links?.pdf)}" oninput="DATA.research['${cat}'][${idx}].links.pdf=this.value" /></div>
