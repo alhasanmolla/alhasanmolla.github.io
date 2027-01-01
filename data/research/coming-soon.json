@@ -1,0 +1,31 @@
+[
+    {
+        "id":  "cs-2027-01",
+        "title":  "Sharpness-Aware Spectral Preconditioning for Non-Convex Optimization",
+        "authors":  [
+                        "Al Hasan Molla"
+                    ],
+        "selfName":  "Al Hasan Molla",
+        "venue":  "In Progress / Draft (Target: ICML / NeurIPS)",
+        "year":  2027,
+        "citations":  0,
+        "tldr":  "Investigating curvature-aware spectral clipping bounds and generalization guarantees for deep neural network optimizers.",
+        "tags":  [
+                     "Optimization Theory \u0026 Optimizers",
+                     "Deep Learning Algorithms"
+                 ],
+        "reproducibility":  [
+                                "Code"
+                            ],
+        "links":  {
+                      "pdf":  "",
+                      "code":  "",
+                      "slides":  "",
+                      "poster":  ""
+                  },
+        "bibtex":  "",
+        "venueHistory":  [
+
+                         ]
+    }
+]

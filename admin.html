@@ -464,21 +464,59 @@
       reader.readAsText(file);
     });
 
+    const RESEARCH_FILES = {
+      main_track: "main-track.json",
+      workshops: "workshops.json",
+      preprints: "preprints.json",
+      rejected: "archive.json",
+      coming_soon: "coming-soon.json",
+      open_source: "open-source.json"
+    };
+
+    function getSectionPayload(sectionName) {
+      if (["Profile & Bio", "Core Metrics", "CV & Profile Links", "Skills & Interests"].includes(sectionName)) {
+        return {
+          fileName: "meta.json",
+          payload: { profile: DATA.profile, links: DATA.links, techStack: DATA.techStack }
+        };
+      }
+      if (sectionName === "Projects") {
+        return { fileName: "projects.json", payload: DATA.projects || [] };
+      }
+      if (sectionName === "Research Papers") {
+        const cat = document.getElementById("res-cat").value;
+        const fileName = RESEARCH_FILES[cat] || "main-track.json";
+        if (cat === "open_source") {
+          const allOss = DATA.research.open_source || [];
+          return {
+            fileName,
+            payload: {
+              research: allOss.filter(i => i.subCategory !== "Contributed Open Source"),
+              contributed: allOss.filter(i => i.subCategory === "Contributed Open Source")
+            }
+          };
+        }
+        return { fileName, payload: DATA.research[cat] || [] };
+      }
+      return { fileName: "portfolio.json", payload: DATA };
+    }
+
     async function saveSection(sectionName) {
       const err = validateSchema(DATA);
       if (err) return setStatus(err, true);
-      const jsonStr = JSON.stringify(DATA, null, 2);
-      localStorage.setItem("portfolio_draft", jsonStr);
+      const { fileName, payload } = getSectionPayload(sectionName);
+      const jsonStr = JSON.stringify(payload, null, 2);
+      localStorage.setItem("portfolio_draft", JSON.stringify(DATA));
       if (window.showSaveFilePicker) {
         try {
           const handle = await window.showSaveFilePicker({
-            suggestedName: "portfolio.json",
+            suggestedName: fileName,
             types: [{ description: "JSON", accept: { "application/json": [".json"] } }]
           });
           const writable = await handle.createWritable();
           await writable.write(jsonStr);
           await writable.close();
-          setStatus(`Saved ${sectionName} to portfolio.json`);
+          setStatus(`Saved ${sectionName} to ${fileName}`);
           return;
         } catch (e) {
           if (e.name === "AbortError") return;
@@ -487,9 +525,9 @@
       const blob = new Blob([jsonStr], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = "portfolio.json";
+      a.download = fileName;
       a.click();
-      setStatus(`Saved ${sectionName} (downloaded portfolio.json)`);
+      setStatus(`Saved ${sectionName} (downloaded ${fileName})`);
     }
 
     document.getElementById("download-btn").addEventListener("click", () => saveSection("All"));
@@ -525,10 +563,53 @@
       renderSkillsEditor();
     }
 
-    fetch("./data/portfolio.json").then(r => r.ok ? r.json() : null).then(d => {
-      if (d) { DATA = d; setStatus("Loaded ./data/portfolio.json"); }
+    async function fetchJson(path, fallback) {
+      try {
+        const res = await fetch(path, { cache: "no-store" });
+        return res.ok ? await res.json() : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    async function loadModularData() {
+      const [meta, main_track, workshops, preprints, rejected, coming_soon, oss, projects, impact, notes, news] = await Promise.all([
+        fetchJson("./data/meta.json", null),
+        fetchJson("./data/research/main-track.json", []),
+        fetchJson("./data/research/workshops.json", []),
+        fetchJson("./data/research/preprints.json", []),
+        fetchJson("./data/research/archive.json", []),
+        fetchJson("./data/research/coming-soon.json", []),
+        fetchJson("./data/research/open-source.json", { research: [], contributed: [] }),
+        fetchJson("./data/projects.json", []),
+        fetchJson("./data/impact.json", { deployments: [], service: [], talks: [] }),
+        fetchJson("./data/notes.json", []),
+        fetchJson("./data/news.json", [])
+      ]);
+      if (meta) {
+        DATA.profile = meta.profile || DATA.profile;
+        DATA.links = meta.links || DATA.links;
+        DATA.techStack = meta.techStack || DATA.techStack;
+        setStatus("Loaded modular JSON files from ./data/");
+      }
+      const ossResearch = (oss?.research || []).map(i => ({ ...i, subCategory: "Research Open Source" }));
+      const ossContrib = (oss?.contributed || []).map(i => ({ ...i, subCategory: "Contributed Open Source" }));
+      DATA.research = {
+        main_track: Array.isArray(main_track) ? main_track : [],
+        workshops: Array.isArray(workshops) ? workshops : [],
+        preprints: Array.isArray(preprints) ? preprints : [],
+        rejected: Array.isArray(rejected) ? rejected : [],
+        coming_soon: Array.isArray(coming_soon) ? coming_soon : [],
+        open_source: [...ossResearch, ...ossContrib]
+      };
+      DATA.projects = Array.isArray(projects) ? projects : [];
+      DATA.impact = impact || DATA.impact;
+      DATA.notes = Array.isArray(notes) ? notes : [];
+      DATA.news = Array.isArray(news) ? news : [];
       renderAll();
-    }).catch(() => renderAll());
+    }
+
+    loadModularData();
   </script>
 </body>
 

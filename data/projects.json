@@ -1,0 +1,172 @@
+[
+    {
+        "id":  "proj-llm-router",
+        "title":  "Low-Latency Multi-Model LLM Inference Router",
+        "subtitle":  "Sub-18ms semantic \u0026 cost-aware routing across quantized 8B/70B endpoints",
+        "tags":  [
+                     "LLM",
+                     "ML Engineering",
+                     "MLOps"
+                 ],
+        "year":  "2026",
+        "impact":  "-41% inference cost · p99 \u003c 18ms overhead",
+        "problem":  "Routing all enterprise queries to frontier 70B+ models caused prohibitive GPU costs and tail-latency spikes during peak traffic.",
+        "architecture":  "Built a FastAPI + Prometheus/Grafana gateway backed by a distilled 110M-parameter difficulty classifier in PyTorch, dispatching easy/medium queries to vLLM-served 8B models and hard reasoning queries to 70B.",
+        "tradeoffs":  "Chose a calibrated linear-probe router over an LLM-as-a-judge router to keep routing overhead under 18ms, accepting a 1.2% fallback rate to the larger model.",
+        "result":  "Reduced monthly inference spend by 41% while maintaining 99.1% task accuracy on internal evals, deployed via Docker and CI/CD.",
+        "metrics":  [
+                        {
+                            "label":  "Cost Reduction",
+                            "value":  "41%"
+                        },
+                        {
+                            "label":  "Router p99",
+                            "value":  "17.4 ms"
+                        },
+                        {
+                            "label":  "Eval Parity",
+                            "value":  "99.1%"
+                        }
+                    ],
+        "links":  {
+                      "repo":  "https://github.com/alhasanmolla/llm-router",
+                      "demo":  ""
+                  }
+    },
+    {
+        "id":  "proj-quant-vol",
+        "title":  "Real-Time Order Book Volatility \u0026 Regime Engine",
+        "subtitle":  "JAX-accelerated stochastic volatility estimation with conformal risk bounds",
+        "tags":  [
+                     "Quant",
+                     "Data Science",
+                     "ML Engineering"
+                 ],
+        "year":  "2026",
+        "impact":  "1.9x Sharpe improvement in out-of-sample backtests",
+        "problem":  "Classical GARCH models failed to adapt during sudden liquidity shocks, causing systematic under-hedging.",
+        "architecture":  "Implemented a JAX-compiled rough-volatility filter paired with online conformal prediction intervals, fed by a streaming SQL/Parquet tick store.",
+        "tradeoffs":  "Sacrificed multi-day horizon smoothness for rapid 5-minute regime adaptation using exponential forgetting factors.",
+        "result":  "Achieved 94.8% empirical coverage at 95% nominal target across 2024–2026 tick data, improving risk-adjusted returns by 1.9x.",
+        "metrics":  [
+                        {
+                            "label":  "Target Coverage",
+                            "value":  "94.8%"
+                        },
+                        {
+                            "label":  "Step Latency",
+                            "value":  "0.8 ms"
+                        },
+                        {
+                            "label":  "Sharpe Lift",
+                            "value":  "1.9x"
+                        }
+                    ],
+        "links":  {
+                      "repo":  "https://github.com/alhasanmolla/quant-regime-engine",
+                      "demo":  ""
+                  }
+    },
+    {
+        "id":  "proj-lakehouse-elt",
+        "title":  "End-to-End Lakehouse \u0026 Feature Pipeline (Airflow + SQL)",
+        "subtitle":  "Automated ELT orchestration with point-in-time joins and BI executive layer",
+        "tags":  [
+                     "Data Engineering",
+                     "Data Science",
+                     "MLOps"
+                 ],
+        "year":  "2025",
+        "impact":  "12M+ daily events · Zero data leakage",
+        "problem":  "Fragmented SQL scripts and manual CSV exports caused training-serving skew and 6-hour delays in executive Power BI/Tableau dashboards.",
+        "architecture":  "Architected an Apache Airflow (Astro CLI) DAG suite transforming raw event streams into dimensional SQL models, automated A/B test metric tables, and versioned ML feature snapshots.",
+        "tradeoffs":  "Adopted micro-batch 15-minute ELT windows instead of full Flink streaming to minimize operational complexity for a 4-person data team.",
+        "result":  "Cut pipeline SLA from 6 hours to 14 minutes, eliminated target leakage in churn models, and unified executive BI reporting.",
+        "metrics":  [
+                        {
+                            "label":  "Daily Events",
+                            "value":  "12M+"
+                        },
+                        {
+                            "label":  "SLA Reduction",
+                            "value":  "6h -\u003e 14m"
+                        },
+                        {
+                            "label":  "Uptime",
+                            "value":  "99.95%"
+                        }
+                    ],
+        "links":  {
+                      "repo":  "https://github.com/alhasanmolla/astro-lakehouse-elt",
+                      "demo":  ""
+                  }
+    },
+    {
+        "id":  "proj-lora-finetune",
+        "title":  "Domain-Adapted Financial \u0026 Legal Reasoning Fine-Tuning",
+        "subtitle":  "QLoRA + DPO alignment pipeline with deterministic evaluation harness",
+        "tags":  [
+                     "Fine-Tuning",
+                     "LLM",
+                     "Applied AI"
+                 ],
+        "year":  "2025",
+        "impact":  "+19.4% accuracy on domain extraction benchmarks",
+        "problem":  "General-purpose 7B models hallucinated regulatory clauses and miscalculated multi-step financial ratios.",
+        "architecture":  "Curated 45k synthetic + verified preference pairs, fine-tuned with QLoRA in PyTorch, and aligned via DPO with automated LaTeX/JSON schema verification.",
+        "tradeoffs":  "Used rank-32 LoRA adapters over full-parameter fine-tuning to fit training on a single 4xA100 node with reproducible seeds.",
+        "result":  "Outperformed GPT-4o-mini on internal structured extraction by +19.4% while running fully on-premise.",
+        "metrics":  [
+                        {
+                            "label":  "Benchmark Lift",
+                            "value":  "+19.4%"
+                        },
+                        {
+                            "label":  "Hardware",
+                            "value":  "4x A100"
+                        },
+                        {
+                            "label":  "JSON Validity",
+                            "value":  "99.7%"
+                        }
+                    ],
+        "links":  {
+                      "repo":  "https://github.com/alhasanmolla/domain-dpo-harness",
+                      "demo":  ""
+                  }
+    },
+    {
+        "id":  "proj-edge-anomaly",
+        "title":  "Quantized Edge Telemetry Anomaly Detector",
+        "subtitle":  "INT8 TensorFlow Lite / ONNX inference on constrained industrial hardware",
+        "tags":  [
+                     "Embedded",
+                     "ML Engineering",
+                     "Applied AI"
+                 ],
+        "year":  "2024",
+        "impact":  "3.4MB footprint · 4.2ms inference on ARM Cortex",
+        "problem":  "Cloud round-trips for high-frequency sensor anomaly detection were too slow and unreliable in low-connectivity environments.",
+        "architecture":  "Trained a lightweight 1D-CNN autoencoder in Keras/TensorFlow, applied post-training INT8 quantization, and deployed to edge nodes with Prometheus telemetry.",
+        "tradeoffs":  "Accepted a 0.6% recall drop from FP32 to INT8 to fit within strict 4MB RAM and 5ms latency budgets.",
+        "result":  "Deployed across 120+ edge units with zero missed critical faults over 9 months.",
+        "metrics":  [
+                        {
+                            "label":  "Model Size",
+                            "value":  "3.4 MB"
+                        },
+                        {
+                            "label":  "Edge Latency",
+                            "value":  "4.2 ms"
+                        },
+                        {
+                            "label":  "False Alarms",
+                            "value":  "\u003c 0.2%"
+                        }
+                    ],
+        "links":  {
+                      "repo":  "https://github.com/alhasanmolla/edge-int8-anomaly",
+                      "demo":  ""
+                  }
+    }
+]

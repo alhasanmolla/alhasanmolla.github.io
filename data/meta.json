@@ -1,0 +1,104 @@
+{
+    "profile":  {
+                    "name":  "Al Hasan Molla",
+                    "handle":  "alhasanmolla",
+                    "title":  "AI Research Scientist • Quantitative Researcher • Full Stack Data Scientist",
+                    "statusBadge":  "",
+                    "location":  "",
+                    "avatar":  "./assets/profile-image.png",
+                    "thesis":  "I study optimization theory, optimizers and loss functions, algorithm design and optimization, machine learning algorithms, deep learning algorithms, statistical algorithms, NLP and tokenization, and computer vision—translating mathematical formulations into reproducible code.",
+                    "biography":  "I am an independent researcher working across optimization theory, optimizers, loss functions, algorithm design and optimization, machine learning algorithms, deep learning algorithms, statistical algorithms, natural language processing and tokenization, and computer vision. My focus is on formulating clear mathematical foundations and translating them into reproducible implementations.",
+                    "researchInterests":  [
+                                              "Optimization Theory \u0026 Optimizers",
+                                              "Loss Functions",
+                                              "Algorithm Design \u0026 Optimization",
+                                              "Machine Learning Algorithms",
+                                              "Deep Learning Algorithms",
+                                              "Statistical Algorithms",
+                                              "Natural Language Processing (NLP) \u0026 Tokenization",
+                                              "Computer Vision"
+                                          ],
+                    "metrics":  [
+                                    {
+                                        "label":  "Publications \u0026 Preprints",
+                                        "value":  "0",
+                                        "detail":  "NeurIPS, ICML, ICLR Workshops \u0026 arXiv"
+                                    },
+                                    {
+                                        "label":  "Coming Soon",
+                                        "value":  "1",
+                                        "detail":  "Upcoming research papers \u0026 technical notes in development"
+                                    },
+                                    {
+                                        "label":  "Open Source Tools",
+                                        "value":  "2",
+                                        "detail":  "Research \u0026 Contribution"
+                                    }
+                                ]
+                },
+    "links":  {
+                  "cvAcademic":  "./assets/Al-Hasan-Resume.pdf",
+                  "cvIndustry":  null,
+                  "email":  null,
+                  "scholar":  "https://scholar.google.com/citations?hl=en\u0026user=IbxHd9MAAAAJ\u0026view_op=list_works\u0026gmla=AD5itAqObXfekDeF9gJsgGlSV6ifOOLpEFm2brzB9P79pIsUbtAveR0TW7MkkgOG_rVlSuxNC-OcSk03V6o4D9_n",
+                  "github":  "https://github.com/alhasanmolla",
+                  "linkedin":  "https://www.linkedin.com/in/al-hasan-molla/",
+                  "orcid":  "https://orcid.org/my-orcid?orcid=0009-0006-4381-5834",
+                  "twitter":  "https://x.com/alhasanmolla",
+                  "arxiv":  null,
+                  "openreview":  null,
+                  "huggingface":  "https://huggingface.co/alhasanmolla"
+              },
+    "techStack":  [
+                      {
+                          "category":  "Data Science \u0026 Analytics",
+                          "items":  [
+                                        "Statistical Analysis",
+                                        "A/B Testing",
+                                        "Business Analytics",
+                                        "Power BI",
+                                        "Tableau"
+                                    ]
+                      },
+                      {
+                          "category":  "Data Engineering",
+                          "items":  [
+                                        "SQL",
+                                        "ETL/ELT Pipelines",
+                                        "Apache Airflow (Astro CLI)",
+                                        "Data Modeling",
+                                        "Distributed Processing"
+                                    ]
+                      },
+                      {
+                          "category":  "Machine Learning \u0026 Deep Learning",
+                          "items":  [
+                                        "PyTorch (Primary)",
+                                        "JAX",
+                                        "Keras / TensorFlow",
+                                        "Fine-Tuning",
+                                        "LLM Engineering"
+                                    ]
+                      },
+                      {
+                          "category":  "MLOps, Systems \u0026 Backend",
+                          "items":  [
+                                        "FastAPI",
+                                        "Docker",
+                                        "Prometheus",
+                                        "Grafana",
+                                        "CI/CD",
+                                        "System Design"
+                                    ]
+                      },
+                      {
+                          "category":  "Quantitative \u0026 Research Tooling",
+                          "items":  [
+                                        "Python",
+                                        "Git",
+                                        "LaTeX",
+                                        "Reproducible Benchmarking"
+                                    ]
+                      }
+                  ]
+}

@@ -1,0 +1,26 @@
+[
+    {
+        "date":  "2026-11",
+        "text":  "Released preprint on Latency-Constrained MoE Scaling Laws with full JAX/PyTorch reproduction configs."
+    },
+    {
+        "date":  "2026-09",
+        "text":  "Paper on Spectral Preconditioning accepted to NeurIPS 2026."
+    },
+    {
+        "date":  "2026-05",
+        "text":  "jax-spectral-opt crossed 1,000 GitHub stars."
+    },
+    {
+        "date":  "2026-03",
+        "text":  "Presented Constrained Dual Ascent for PRMs at ICLR 2026 Workshop."
+    },
+    {
+        "date":  "2025-12",
+        "text":  "Served as Reviewer for ICLR 2026 and NeurIPS 2025."
+    },
+    {
+        "date":  "2025-07",
+        "text":  "Presented Conformal Risk Control for Non-Stationary Financial Time Series at ICML 2025."
+    }
+]

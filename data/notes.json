@@ -1,0 +1,26 @@
+[
+    {
+        "id":  "note-spectral-norm",
+        "title":  "Why AdamW Fails Under Heavy-Tailed Gradients (and How Spectral Clipping Fixes It)",
+        "date":  "2026-10-14",
+        "tag":  "Theory-to-Code",
+        "summary":  "A 5-minute derivation connecting α-stable gradient noise to preconditioner blow-up, with a 12-line PyTorch/JAX fix.",
+        "body":  "When transformer attention gradients exhibit heavy-tailed noise (α \u003c 2), the second-moment EMA v_t in AdamW experiences rare, massive spikes that take O(1/(1-β_2)) steps to decay. By projecting the gradient covariance onto its top-k spectral subspace and applying soft singular-value clipping before the EMA update, we preserve fast curvature adaptation while bounding the effective step size."
+    },
+    {
+        "id":  "note-point-in-time",
+        "title":  "Postmortem: Silent Target Leakage in Rolling SQL Feature Joins",
+        "date":  "2025-08-22",
+        "tag":  "Data Engineering",
+        "summary":  "How an off-by-one timestamp boundary inflated offline AUC by +0.09 and how we caught it with Airflow assertions.",
+        "body":  "A classic failure mode in time-series feature engineering is joining events using `event_ts \u003c= label_ts` when `event_ts` represents ingestion time rather than availability time. Adding an explicit `available_at` watermark and an automated Airflow pre-commit assertion eliminated the discrepancy."
+    },
+    {
+        "id":  "note-conformal-coverage",
+        "title":  "Ablation Note: Exponentially Weighted Quantile Tracking in Non-Stationary Markets",
+        "date":  "2025-04-09",
+        "tag":  "Quant",
+        "summary":  "Comparing fixed-window vs. adaptive-step conformal calibration across 2024–2025 volatility spikes.",
+        "body":  "Fixed-window conformal prediction reacts too slowly to sudden volatility clustering. Using an adaptive learning rate γ_t proportional to recent miscoverage streaks restores 95% empirical coverage within 12–18 ticks."
+    }
+]

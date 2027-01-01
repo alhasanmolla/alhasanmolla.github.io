@@ -1,0 +1,68 @@
+[
+    {
+        "id":  "paper-neurips-2026",
+        "title":  "Spectral Preconditioning for Heavy-Tailed Stochastic Optimization in Large Language Models",
+        "authors":  [
+                        "Al Hasan Molla",
+                        "Elena Vance",
+                        "Marcus Chen"
+                    ],
+        "selfName":  "Al Hasan Molla",
+        "venue":  "NeurIPS",
+        "year":  2026,
+        "citations":  42,
+        "tldr":  "Derives a lightweight Kronecker-factored spectral preconditioner that stabilizes LLM pretraining under heavy-tailed gradient noise with 1.8% memory overhead.",
+        "tags":  [
+                     "Optimization",
+                     "LLM Systems",
+                     "Theory-to-Code"
+                 ],
+        "reproducibility":  [
+                                "Code",
+                                "Config",
+                                "Seed"
+                            ],
+        "links":  {
+                      "pdf":  "https://arxiv.org/abs/2601.00001",
+                      "code":  "https://github.com/alhasanmolla/spectral-precond",
+                      "slides":  "https://example.com/slides-neurips26.pdf",
+                      "poster":  "https://example.com/poster-neurips26.pdf"
+                  },
+        "bibtex":  "@inproceedings{molla2026spectral,\n  title={Spectral Preconditioning for Heavy-Tailed Stochastic Optimization in Large Language Models},\n  author={Molla, Al Hasan and Vance, Elena and Chen, Marcus},\n  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},\n  year={2026}\n}",
+        "venueHistory":  [
+
+                         ]
+    },
+    {
+        "id":  "paper-icml-2025",
+        "title":  "Conformal Risk Control for Non-Stationary Financial Time Series",
+        "authors":  [
+                        "Al Hasan Molla",
+                        "S. K. Patel"
+                    ],
+        "selfName":  "Al Hasan Molla",
+        "venue":  "ICML",
+        "year":  2025,
+        "citations":  68,
+        "tldr":  "Establishes finite-sample coverage guarantees for online conformal prediction under regime-switching volatility.",
+        "tags":  [
+                     "Quantitative Modeling",
+                     "Statistical Theory"
+                 ],
+        "reproducibility":  [
+                                "Code",
+                                "Config",
+                                "Seed"
+                            ],
+        "links":  {
+                      "pdf":  "https://arxiv.org/abs/2502.01234",
+                      "code":  "https://github.com/alhasanmolla/conformal-regime",
+                      "slides":  "",
+                      "poster":  "https://example.com/poster-icml25.pdf"
+                  },
+        "bibtex":  "@inproceedings{molla2025conformal,\n  title={Conformal Risk Control for Non-Stationary Financial Time Series},\n  author={Molla, Al Hasan and Patel, S. K.},\n  booktitle={International Conference on Machine Learning (ICML)},\n  year={2025}\n}",
+        "venueHistory":  [
+
+                         ]
+    }
+]

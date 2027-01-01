@@ -1,0 +1,74 @@
+{
+    "contributed":  [
+
+                    ],
+    "research":  [
+                     {
+                         "id":  "oss-jax-opt",
+                         "title":  "jax-spectral-opt: Drop-in Spectral Preconditioners for JAX \u0026 PyTorch",
+                         "authors":  [
+                                         "Al Hasan Molla"
+                                     ],
+                         "selfName":  "Al Hasan Molla",
+                         "venue":  "Open Source",
+                         "subCategory":  "Research Open Source",
+                         "year":  2026,
+                         "citations":  0,
+                         "installSnippet":  "pip install jax-spectral-opt",
+                         "starsNote":  "1.1k+ GitHub Stars · Used in 40+ research forks",
+                         "tldr":  "Zero-overhead spectral preconditioning primitives with deterministic seed benchmarking.",
+                         "tags":  [
+                                      "Optimization",
+                                      "Theory-to-Code"
+                                  ],
+                         "reproducibility":  [
+                                                 "Code",
+                                                 "Config",
+                                                 "Seed"
+                                             ],
+                         "links":  {
+                                       "pdf":  "https://github.com/alhasanmolla/jax-spectral-opt#benchmarks",
+                                       "code":  "https://github.com/alhasanmolla/jax-spectral-opt",
+                                       "slides":  "",
+                                       "poster":  ""
+                                   },
+                         "bibtex":  "",
+                         "venueHistory":  [
+
+                                          ]
+                     },
+                     {
+                         "id":  "oss-astro-ml",
+                         "title":  "astro-feature-store: Reproducible Airflow + DuckDB Feature Pipelines",
+                         "authors":  [
+                                         "Al Hasan Molla"
+                                     ],
+                         "selfName":  "Al Hasan Molla",
+                         "venue":  "Open Source",
+                         "subCategory":  "Research Open Source",
+                         "year":  2025,
+                         "citations":  0,
+                         "installSnippet":  "pip install astro-feature-store",
+                         "starsNote":  "720+ GitHub Stars · Production template for Astro CLI",
+                         "tldr":  "Declarative point-in-time feature engineering with automated data drift checks.",
+                         "tags":  [
+                                      "Data Engineering",
+                                      "MLOps"
+                                  ],
+                         "reproducibility":  [
+                                                 "Code",
+                                                 "Config"
+                                             ],
+                         "links":  {
+                                       "pdf":  "https://github.com/alhasanmolla/astro-feature-store#ablation",
+                                       "code":  "https://github.com/alhasanmolla/astro-feature-store",
+                                       "slides":  "",
+                                       "poster":  ""
+                                   },
+                         "bibtex":  "",
+                         "venueHistory":  [
+
+                                          ]
+                     }
+                 ]
+}

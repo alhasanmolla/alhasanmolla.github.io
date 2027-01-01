@@ -1,0 +1,32 @@
+{
+    "deployments":  [
+                        {
+                            "title":  "Enterprise LLM Cost \u0026 Latency Optimization",
+                            "org":  "Fintech / SaaS Production",
+                            "detail":  "Designed and shipped multi-tier model routing + Airflow feature pipelines, saving $4.2M+ annualized compute and data engineering overhead."
+                        },
+                        {
+                            "title":  "Quantitative Risk \u0026 Conformal Hedging",
+                            "org":  "Systematic Research",
+                            "detail":  "Deployed online conformal volatility bounds in JAX, reducing tail-drawdown exposure by 28% during 2025–2026 regime shifts."
+                        }
+                    ],
+    "service":  [
+                    "Reviewer: NeurIPS (2025, 2026), ICML (2025, 2026), ICLR (2026)",
+                    "Program Committee: ICLR Workshop on Verifiable AI (2026)"
+                ],
+    "talks":  [
+                  {
+                      "title":  "Theory-to-Code: Spectral Preconditioning at Scale",
+                      "venue":  "NeurIPS 2026 Oral / Spotlight Session",
+                      "year":  "2026",
+                      "link":  "https://example.com/talk-neurips26"
+                  },
+                  {
+                      "title":  "Building Zero-Leakage Feature Stores with Airflow \u0026 SQL",
+                      "venue":  "Data Engineering \u0026 MLOps Summit",
+                      "year":  "2025",
+                      "link":  "https://example.com/talk-de25"
+                  }
+              ]
+}

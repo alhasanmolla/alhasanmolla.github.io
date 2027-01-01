@@ -1361,14 +1361,64 @@
       `).join("");
     }
 
+    async function fetchJson(path, fallback) {
+      try {
+        const res = await fetch(path, { cache: "no-store" });
+        return res.ok ? await res.json() : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    }
+
     async function boot() {
       initTheme();
-      try {
-        const res = await fetch("./data/portfolio.json", { cache: "no-store" });
-        if (res.ok) DATA = await res.json();
-      } catch (_) {
-        // Fallback to embedded DEFAULT_PORTFOLIO under file:// preview
-      }
+      const [
+        meta,
+        main_track,
+        workshops,
+        preprints,
+        rejected,
+        coming_soon,
+        openSourceData,
+        projects,
+        impact,
+        notes,
+        news
+      ] = await Promise.all([
+        fetchJson("./data/meta.json", null),
+        fetchJson("./data/research/main-track.json", []),
+        fetchJson("./data/research/workshops.json", []),
+        fetchJson("./data/research/preprints.json", []),
+        fetchJson("./data/research/archive.json", []),
+        fetchJson("./data/research/coming-soon.json", []),
+        fetchJson("./data/research/open-source.json", { research: [], contributed: [] }),
+        fetchJson("./data/projects.json", []),
+        fetchJson("./data/impact.json", { deployments: [], service: [], talks: [] }),
+        fetchJson("./data/notes.json", []),
+        fetchJson("./data/news.json", [])
+      ]);
+
+      const ossResearch = (openSourceData?.research || []).map(i => ({ ...i, subCategory: "Research Open Source" }));
+      const ossContrib = (openSourceData?.contributed || []).map(i => ({ ...i, subCategory: "Contributed Open Source" }));
+
+      DATA = {
+        profile: meta?.profile || DEFAULT_PORTFOLIO.profile,
+        links: meta?.links || DEFAULT_PORTFOLIO.links,
+        techStack: meta?.techStack || DEFAULT_PORTFOLIO.techStack,
+        research: {
+          main_track: Array.isArray(main_track) ? main_track : [],
+          workshops: Array.isArray(workshops) ? workshops : [],
+          preprints: Array.isArray(preprints) ? preprints : [],
+          rejected: Array.isArray(rejected) ? rejected : [],
+          coming_soon: Array.isArray(coming_soon) ? coming_soon : [],
+          open_source: [...ossResearch, ...ossContrib]
+        },
+        projects: Array.isArray(projects) ? projects : [],
+        impact: impact || { deployments: [], service: [], talks: [] },
+        notes: Array.isArray(notes) ? notes : [],
+        news: Array.isArray(news) ? news : []
+      };
+
       renderAbout();
       renderResearch();
       renderProjects();
