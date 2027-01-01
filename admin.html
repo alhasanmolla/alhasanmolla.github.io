@@ -1,48 +1,166 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio Admin — No-Code JSON Manager</title>
   <style>
     :root {
-      --bg: #f8fafc; --surface: #ffffff; --border: #e2e8f0;
-      --text: #0f172a; --muted: #475569; --accent: #0f172a; --accent-fg: #ffffff;
-      --danger: #dc2626; --ok: #059669;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f172a;
+      --accent-fg: #ffffff;
+      --danger: #dc2626;
+      --ok: #059669;
     }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
     header {
-      background: var(--surface); border-bottom: 1px solid var(--border);
-      padding: 0.9rem 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;
-      position: sticky; top: 0; z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
-    .container { max-width: 1100px; margin: 1.5rem auto; padding: 0 1.25rem 3rem; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
-    .tab { padding: 0.45rem 0.9rem; border: 1px solid var(--border); background: var(--surface); border-radius: 8px; cursor: pointer; font-weight: 500; font-size: 0.88rem; }
-    .tab.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
-    .panel { display: none; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; }
-    .panel.active { display: block; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.85rem; }
-    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 0.25rem; }
-    input, textarea, select {
-      width: 100%; padding: 0.45rem 0.65rem; border: 1px solid var(--border); border-radius: 6px;
-      font-family: inherit; font-size: 0.88rem; background: #fff;
+
+    .container {
+      max-width: 1100px;
+      margin: 1.5rem auto;
+      padding: 0 1.25rem 3rem;
     }
-    textarea { min-height: 70px; resize: vertical; }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .tab {
+      padding: 0.45rem 0.9rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.88rem;
+    }
+
+    .tab.active {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.45rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
     .btn {
-      padding: 0.45rem 0.85rem; border: 1px solid var(--border); background: var(--surface);
-      border-radius: 7px; cursor: pointer; font-size: 0.84rem; font-weight: 500;
+      padding: 0.45rem 0.85rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 500;
     }
-    .btn-primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
-    .btn-danger { color: var(--danger); border-color: #fecaca; background: #fef2f2; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+      border-color: var(--accent);
+    }
+
+    .btn-danger {
+      color: var(--danger);
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+
     .item-card {
-      border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem; margin-bottom: 0.85rem; background: #fcfcfd;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.9rem;
+      margin-bottom: 0.85rem;
+      background: #fcfcfd;
     }
-    .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; justify-content: space-between; }
-    .status-msg { font-size: 0.84rem; font-weight: 500; }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .status-msg {
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
   </style>
 </head>
+
 <body>
   <header>
     <div>
@@ -186,7 +304,7 @@
             <div><label>Title</label><input value="${escapeAttr(p.title)}" oninput="DATA.research['${cat}'][${idx}].title=this.value" /></div>
             <div><label>Venue</label><input value="${escapeAttr(p.venue)}" oninput="DATA.research['${cat}'][${idx}].venue=this.value" /></div>
             <div><label>Year</label><input type="number" value="${p.year || 2026}" oninput="DATA.research['${cat}'][${idx}].year=Number(this.value)" /></div>
-            <div><label>Tags (comma-separated)</label><input value="${escapeAttr((p.tags||[]).join(', '))}" oninput="DATA.research['${cat}'][${idx}].tags=this.value.split(',').map(s=>s.trim()).filter(Boolean)" /></div>
+            <div><label>Tags (comma-separated)</label><input value="${escapeAttr((p.tags || []).join(', '))}" oninput="DATA.research['${cat}'][${idx}].tags=this.value.split(',').map(s=>s.trim()).filter(Boolean)" /></div>
             <div><label>PDF / arXiv URL</label><input value="${escapeAttr(p.links?.pdf)}" oninput="DATA.research['${cat}'][${idx}].links.pdf=this.value" /></div>
             <div><label>Code URL</label><input value="${escapeAttr(p.links?.code)}" oninput="DATA.research['${cat}'][${idx}].links.code=this.value" /></div>
           </div>
@@ -233,7 +351,7 @@
           <div class="grid-2">
             <div><label>Title</label><input value="${escapeAttr(p.title)}" oninput="DATA.projects[${idx}].title=this.value" /></div>
             <div><label>Subtitle</label><input value="${escapeAttr(p.subtitle)}" oninput="DATA.projects[${idx}].subtitle=this.value" /></div>
-            <div><label>Tags (comma-separated)</label><input value="${escapeAttr((p.tags||[]).join(', '))}" oninput="DATA.projects[${idx}].tags=this.value.split(',').map(s=>s.trim()).filter(Boolean)" /></div>
+            <div><label>Tags (comma-separated)</label><input value="${escapeAttr((p.tags || []).join(', '))}" oninput="DATA.projects[${idx}].tags=this.value.split(',').map(s=>s.trim()).filter(Boolean)" /></div>
             <div><label>Impact Headline</label><input value="${escapeAttr(p.impact)}" oninput="DATA.projects[${idx}].impact=this.value" /></div>
           </div>
           <div class="grid-2" style="margin-top:0.5rem;">
@@ -263,7 +381,7 @@
       document.getElementById("stack-editor").innerHTML = (DATA.techStack || []).map((c, idx) => `
         <div class="item-card">
           <label>${c.category}</label>
-          <input value="${escapeAttr((c.items||[]).join(', '))}" oninput="DATA.techStack[${idx}].items=this.value.split(',').map(s=>s.trim()).filter(Boolean)" />
+          <input value="${escapeAttr((c.items || []).join(', '))}" oninput="DATA.techStack[${idx}].items=this.value.split(',').map(s=>s.trim()).filter(Boolean)" />
         </div>
       `).join("");
     }
@@ -323,4 +441,5 @@
     }).catch(() => renderAll());
   </script>
 </body>
+
 </html>
