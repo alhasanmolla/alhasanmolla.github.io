@@ -186,7 +186,10 @@
 
     <!-- PROFILE & METRICS -->
     <div class="panel active" id="panel-profile">
-      <h2 style="margin-top:0;font-size:1.1rem;">Hero, Bio &amp; Meta-Information</h2>
+      <div class="row" style="margin-bottom:0.75rem;">
+        <h2 style="margin:0;font-size:1.1rem;">Hero, Bio &amp; Meta-Information</h2>
+        <button type="button" class="btn btn-primary" onclick="saveSection('Profile &amp; Bio')">Save</button>
+      </div>
       <div class="grid-2" style="margin-bottom:1rem;">
         <div><label>Name</label><input type="text" id="prof-name" oninput="DATA.profile.name=this.value" /></div>
         <div><label>Role / Title</label><input type="text" id="prof-title" oninput="DATA.profile.title=this.value" />
@@ -202,16 +205,22 @@
           oninput="DATA.profile.biography=this.value"></textarea></div>
       <div class="row" style="margin-bottom:0.75rem;">
         <h3 style="margin:0;font-size:1rem;">Core Metrics</h3>
-        <button type="button" class="btn btn-primary"
-          onclick="DATA.profile.metrics=DATA.profile.metrics||[];DATA.profile.metrics.push({label:'New Metric',value:'0',detail:''});renderProfileEditor();">+
-          Add Metric</button>
+        <div class="row">
+          <button type="button" class="btn"
+            onclick="DATA.profile.metrics=DATA.profile.metrics||[];DATA.profile.metrics.push({label:'New Metric',value:'0',detail:''});renderProfileEditor();">+
+            Add Metric</button>
+          <button type="button" class="btn btn-primary" onclick="saveSection('Core Metrics')">Save</button>
+        </div>
       </div>
       <div id="metrics-editor"></div>
     </div>
 
     <!-- LINKS -->
     <div class="panel" id="panel-links">
-      <h2 style="margin-top:0;font-size:1.1rem;">CVs &amp; Social / Research Profiles</h2>
+      <div class="row" style="margin-bottom:0.5rem;">
+        <h2 style="margin:0;font-size:1.1rem;">CVs &amp; Social / Research Profiles</h2>
+        <button type="button" class="btn btn-primary" onclick="saveSection('CV &amp; Profile Links')">Save</button>
+      </div>
       <p style="font-size:0.85rem;color:var(--muted);">Leave any URL blank to auto-hide it on the live site.</p>
       <div class="grid-2" id="links-form"></div>
     </div>
@@ -230,7 +239,10 @@
             <option value="open_source">Open Source</option>
           </select>
         </div>
-        <button type="button" class="btn btn-primary" id="add-paper-btn">+ Add Paper / Repo</button>
+        <div class="row">
+          <button type="button" class="btn" id="add-paper-btn">+ Add Paper / Repo</button>
+          <button type="button" class="btn btn-primary" onclick="saveSection('Research Papers')">Save</button>
+        </div>
       </div>
       <div id="research-editor"></div>
     </div>
@@ -239,14 +251,20 @@
     <div class="panel" id="panel-projects">
       <div class="row" style="margin-bottom:1rem;">
         <h2 style="margin:0;font-size:1.1rem;">Projects</h2>
-        <button type="button" class="btn btn-primary" id="add-proj-btn">+ Add Project</button>
+        <div class="row">
+          <button type="button" class="btn" id="add-proj-btn">+ Add Project</button>
+          <button type="button" class="btn btn-primary" onclick="saveSection('Projects')">Save</button>
+        </div>
       </div>
       <div id="projects-editor"></div>
     </div>
 
     <!-- SKILLS -->
     <div class="panel" id="panel-skills">
-      <h2 style="margin-top:0;font-size:1.1rem;">Research Interests (comma-separated)</h2>
+      <div class="row" style="margin-bottom:0.75rem;">
+        <h2 style="margin:0;font-size:1.1rem;">Research Interests (comma-separated)</h2>
+        <button type="button" class="btn btn-primary" onclick="saveSection('Skills &amp; Interests')">Save</button>
+      </div>
       <input type="text" id="interests-input" />
       <h2 style="margin-top:1.25rem;font-size:1.1rem;">Technical Stack Categories</h2>
       <div id="stack-editor"></div>
@@ -445,16 +463,35 @@
       reader.readAsText(file);
     });
 
-    document.getElementById("download-btn").addEventListener("click", () => {
+    async function saveSection(sectionName) {
       const err = validateSchema(DATA);
       if (err) return setStatus(err, true);
-      const blob = new Blob([JSON.stringify(DATA, null, 2)], { type: "application/json" });
+      const jsonStr = JSON.stringify(DATA, null, 2);
+      localStorage.setItem("portfolio_draft", jsonStr);
+      if (window.showSaveFilePicker) {
+        try {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: "portfolio.json",
+            types: [{ description: "JSON", accept: { "application/json": [".json"] } }]
+          });
+          const writable = await handle.createWritable();
+          await writable.write(jsonStr);
+          await writable.close();
+          setStatus(`Saved ${sectionName} to portfolio.json`);
+          return;
+        } catch (e) {
+          if (e.name === "AbortError") return;
+        }
+      }
+      const blob = new Blob([jsonStr], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = "portfolio.json";
       a.click();
-      setStatus("Downloaded portfolio.json");
-    });
+      setStatus(`Saved ${sectionName} (downloaded portfolio.json)`);
+    }
+
+    document.getElementById("download-btn").addEventListener("click", () => saveSection("All"));
 
     function renderProfileEditor() {
       const p = DATA.profile || {};
