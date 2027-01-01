@@ -1,36 +1,23 @@
 [
     {
-        "id":  "preprint-2026-11",
-        "title":  "Scaling Laws for Sparse Mixture-of-Experts under Latency-Constrained Routing",
-        "authors":  [
-                        "Al Hasan Molla",
-                        "R. Takahashi",
-                        "L. Gomez"
-                    ],
-        "selfName":  "Al Hasan Molla",
-        "venue":  "arXiv Preprint (Under Review)",
-        "year":  2026,
-        "citations":  5,
-        "lastUpdated":  "2026-11-18",
-        "tldr":  "Derives compute-optimal routing capacity curves when p99 inference latency is a hard constraint on multi-node GPU clusters.",
-        "tags":  [
-                     "LLM Systems",
-                     "Theory-to-Code"
-                 ],
-        "reproducibility":  [
-                                "Code",
-                                "Config",
-                                "Seed"
-                            ],
-        "links":  {
-                      "pdf":  "https://arxiv.org/abs/2611.09988",
-                      "code":  "https://github.com/alhasanmolla/moe-latency-laws",
-                      "slides":  "",
-                      "poster":  ""
-                  },
-        "bibtex":  "@article{molla2026scaling,\n  title={Scaling Laws for Sparse Mixture-of-Experts under Latency-Constrained Routing},\n  author={Molla, Al Hasan and Takahashi, R. and Gomez, L.},\n  journal={arXiv preprint arXiv:2611.09988},\n  year={2026}\n}",
-        "venueHistory":  [
-
-                         ]
+        "id": "",
+        "title": "",
+        "authors": [],
+        "selfName": "",
+        "venue": "",
+        "year": null,
+        "citations": null,
+        "lastUpdated": "",
+        "tldr": "",
+        "tags": [],
+        "reproducibility": [],
+        "links": {
+            "pdf": "",
+            "code": "",
+            "slides": "",
+            "poster": ""
+        },
+        "bibtex": "",
+        "venueHistory": []
     }
 ]

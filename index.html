@@ -792,6 +792,7 @@
       </nav>
 
       <div class="nav-actions">
+        <button type="button" class="icon-btn" id="edit-toggle" aria-label="Toggle Edit Mode">Edit Mode</button>
         <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark or light theme">Theme</button>
         <button type="button" class="icon-btn hamburger" id="menu-toggle" aria-label="Toggle navigation menu"
           aria-expanded="false">Menu</button>
@@ -968,6 +969,24 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div id="edit-toolbar" style="display:none;position:fixed;bottom:1.25rem;left:1.25rem;z-index:110;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:0.65rem 0.9rem;box-shadow:0 10px 30px rgba(0,0,0,0.2);gap:0.5rem;align-items:center;flex-wrap:wrap;">
+    <span style="font-size:0.8rem;font-weight:600;color:var(--success);">Edit Mode Active</span>
+    <select id="edit-export-target" style="padding:0.3rem 0.5rem;font-size:0.8rem;">
+      <option value="meta.json">meta.json</option>
+      <option value="research/main-track.json">research/main-track.json</option>
+      <option value="research/workshops.json">research/workshops.json</option>
+      <option value="research/preprints.json">research/preprints.json</option>
+      <option value="research/archive.json">research/archive.json</option>
+      <option value="research/coming-soon.json">research/coming-soon.json</option>
+      <option value="research/open-source.json">research/open-source.json</option>
+      <option value="projects.json">projects.json</option>
+      <option value="impact.json">impact.json</option>
+      <option value="notes.json">notes.json</option>
+      <option value="news.json">news.json</option>
+    </select>
+    <button type="button" class="btn-sm" onclick="exportModularJson()">Save / Export JSON</button>
+  </div>
 
   <script>
     const DEFAULT_PORTFOLIO = {
@@ -1424,6 +1443,92 @@
       renderProjects();
       renderImpactAndNews();
       renderNotes();
+    }
+
+    let editMode = false;
+    const EDIT_PASS_KEY = "portfolio_edit_pass";
+
+    function applyEditMode() {
+      const editableSelectors = [
+        ["#about-heading", v => { DATA.profile.name = v; }],
+        ["#hero-role", v => { DATA.profile.title = v; }],
+        ["#hero-thesis", v => { DATA.profile.thesis = v; }],
+        ["#bio-text", v => { DATA.profile.biography = v; }]
+      ];
+      editableSelectors.forEach(([sel, setter]) => {
+        const el = document.querySelector(sel);
+        if (!el) return;
+        el.contentEditable = editMode ? "true" : "false";
+        el.style.outline = editMode ? "1px dashed var(--link)" : "";
+        el.oninput = () => setter(el.textContent.trim());
+      });
+      document.getElementById("edit-toolbar").style.display = editMode ? "flex" : "none";
+      document.getElementById("edit-toggle").textContent = editMode ? "Exit Edit" : "Edit Mode";
+    }
+
+    document.getElementById("edit-toggle").addEventListener("click", () => {
+      if (editMode) {
+        editMode = false;
+        applyEditMode();
+        showToast("Exited Edit Mode");
+        return;
+      }
+      const savedPass = localStorage.getItem(EDIT_PASS_KEY) || "admin2027";
+      const entered = prompt("Enter Edit Mode password (default: admin2027):");
+      if (entered === null) return;
+      if (entered !== savedPass) {
+        showToast("Incorrect password");
+        return;
+      }
+      editMode = true;
+      applyEditMode();
+      showToast("Edit Mode unlocked");
+    });
+
+    async function exportModularJson() {
+      const target = document.getElementById("edit-export-target").value;
+      let payload = null;
+      if (target === "meta.json") payload = { profile: DATA.profile, links: DATA.links, techStack: DATA.techStack };
+      else if (target === "research/main-track.json") payload = DATA.research.main_track || [];
+      else if (target === "research/workshops.json") payload = DATA.research.workshops || [];
+      else if (target === "research/preprints.json") payload = DATA.research.preprints || [];
+      else if (target === "research/archive.json") payload = DATA.research.rejected || [];
+      else if (target === "research/coming-soon.json") payload = DATA.research.coming_soon || [];
+      else if (target === "research/open-source.json") {
+        const all = DATA.research.open_source || [];
+        payload = {
+          research: all.filter(i => i.subCategory !== "Contributed Open Source"),
+          contributed: all.filter(i => i.subCategory === "Contributed Open Source")
+        };
+      }
+      else if (target === "projects.json") payload = DATA.projects || [];
+      else if (target === "impact.json") payload = DATA.impact || {};
+      else if (target === "notes.json") payload = DATA.notes || [];
+      else if (target === "news.json") payload = DATA.news || [];
+
+      const jsonStr = JSON.stringify(payload, null, 2);
+      const fileName = target.split("/").pop();
+      if (window.showSaveFilePicker) {
+        try {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: fileName,
+            types: [{ description: "JSON", accept: { "application/json": [".json"] } }]
+          });
+          const writable = await handle.createWritable();
+          await writable.write(jsonStr);
+          await writable.close();
+          showToast(`Saved ${target}`);
+          return;
+        } catch (e) {
+          if (e.name === "AbortError") return;
+        }
+      }
+      const blob = new Blob([jsonStr], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = fileName;
+      a.click();
+      showToast(`Exported ${fileName}`);
     }
 
     boot();
