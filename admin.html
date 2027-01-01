@@ -200,6 +200,7 @@
             <option value="workshops">Workshops</option>
             <option value="preprints">Preprints</option>
             <option value="rejected">Rejected / Archive</option>
+            <option value="coming_soon">Coming Soon</option>
             <option value="open_source">Open Source</option>
           </select>
         </div>
@@ -234,7 +235,7 @@
         email: "", scholar: "", github: "", linkedin: "", orcid: "", twitter: "", arxiv: "", openreview: "", huggingface: ""
       },
       techStack: [],
-      research: { main_track: [], workshops: [], preprints: [], rejected: [], open_source: [] },
+      research: { main_track: [], workshops: [], preprints: [], rejected: [], coming_soon: [], open_source: [] },
       projects: [],
       impact: { deployments: [], service: [], talks: [] },
       news: [],
@@ -295,6 +296,7 @@
                 <option value="workshops">Workshops</option>
                 <option value="preprints">Preprints</option>
                 <option value="rejected">Rejected / Archive</option>
+                <option value="coming_soon">Coming Soon</option>
                 <option value="open_source">Open Source</option>
               </select>
               <button type="button" class="btn btn-danger" onclick="deletePaper('${cat}', ${idx})">Delete</button>
