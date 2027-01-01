@@ -1120,13 +1120,16 @@
       renderProfileLinks("hero-cta", true);
       renderProfileLinks("contact-links", true);
 
-      document.getElementById("hero-metrics").innerHTML = (p.metrics || []).map(m => `
+      document.getElementById("hero-metrics").innerHTML = (p.metrics || []).map(m => {
+        const val = m.label === "Coming Soon" ? (DATA.research?.coming_soon || []).length : m.value;
+        return `
         <div class="metric-card">
-          <div class="metric-val">${m.value}</div>
+          <div class="metric-val">${val}</div>
           <div class="metric-label">${m.label}</div>
           <div class="metric-detail">${m.detail}</div>
         </div>
-      `).join("");
+      `;
+      }).join("");
 
       document.getElementById("research-interests").innerHTML = (p.researchInterests || []).map(i =>
         `<span class="chip">${i}</span>`

@@ -25,9 +25,9 @@
         "detail": "NeurIPS, ICML, ICLR Workshops & arXiv"
       },
       {
-        "label": "Production ML Impact",
-        "value": "0",
-        "detail": "Annualized value across forecasting & risk"
+        "label": "Coming Soon",
+        "value": "1",
+        "detail": "Upcoming research papers & technical notes in development"
       },
       {
         "label": "Open-Source Tooling",
